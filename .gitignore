@@ -2,3 +2,6 @@
 dist/
 *.zip
 stitch_tashkent_cafe_website/
+.env
+.env.*
+!.env.example
