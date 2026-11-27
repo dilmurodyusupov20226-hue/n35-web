@@ -430,6 +430,19 @@
     setTimeout(() => drawer.classList.add("hidden"), 250);
   }
 
+  async function sendToTelegram(type, data) {
+    const res = await fetch("/api/telegram-send", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ type, data })
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || !json.ok) {
+      throw new Error(json.error || "TELEGRAM_ERROR");
+    }
+    return json;
+  }
+
   function renderCartDrawer() {
     const drawer = document.getElementById("hearth-cart-drawer");
     if (!drawer) return;
@@ -604,7 +617,8 @@
       });
     });
 
-    document.getElementById("cart-submit-btn").addEventListener("click", () => {
+    const submitBtn = document.getElementById("cart-submit-btn");
+    submitBtn.addEventListener("click", async () => {
       const nameInput = document.getElementById("cart-name");
       const phoneInput = document.getElementById("cart-phone");
       const addrInput = document.getElementById("cart-address");
@@ -635,6 +649,33 @@
 
       errEl.classList.add("hidden");
       const orderId = "ORD-" + Math.floor(100000 + Math.random() * 900000);
+      const originalHtml = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span class="material-symbols-outlined animate-spin text-[20px]">progress_activity</span><span>${
+        getLang() === "en" ? "Sending..." : "Yuborilmoqda..."
+      }</span>`;
+
+      try {
+        await sendToTelegram("order", {
+          orderId,
+          items: cart.map((i) => ({ name: i.name, qty: i.qty || 1, price: i.price })),
+          total,
+          mode: selectedMode,
+          address: selectedMode === "delivery" ? addr : "",
+          name,
+          phone
+        });
+      } catch {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalHtml;
+        errEl.textContent =
+          getLang() === "en"
+            ? "Could not send order right now. Please call +998 71 200-88-99."
+            : "Buyurtmani yuborishda xatolik yuz berdi. Iltimos, +998 71 200-88-99 raqamiga qo‘ng‘iroq qiling.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
       saveCart([]);
       body.innerHTML = `
         <div class="p-6 rounded-2xl bg-secondary-container text-on-secondary-container text-center space-y-3 my-6">
@@ -982,12 +1023,13 @@
     const successBox = document.getElementById("booking-success-message");
     const formFieldsWrap = document.getElementById("booking-form-fields");
 
-    bookingForm.addEventListener("submit", (e) => {
+    bookingForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const nameEl = document.getElementById("booking-name");
       const phoneEl = document.getElementById("booking-phone");
       const notesEl = document.getElementById("booking-notes");
       const zoneInput = bookingForm.querySelector('input[name="seating_zone"]:checked');
+      const submitBtn = document.getElementById("confirm-booking-btn");
 
       const guestName = (nameEl && nameEl.value || "").trim();
       const guestPhone = (phoneEl && phoneEl.value || "").trim();
@@ -1009,6 +1051,42 @@
 
       errorBox.classList.add("hidden");
       const code = "HRC-" + Math.floor(1000 + Math.random() * 9000);
+      const originalHtml = submitBtn ? submitBtn.innerHTML : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<span class="material-symbols-outlined animate-spin text-[22px]">progress_activity</span><span>${
+          getLang() === "en" ? "Sending..." : "Yuborilmoqda..."
+        }</span>`;
+      }
+
+      try {
+        await sendToTelegram("booking", {
+          code,
+          date: selectedDateText,
+          time: selectedTime,
+          guests: selectedGuests,
+          zone: zoneLabel,
+          name: guestName,
+          phone: guestPhone,
+          notes
+        });
+      } catch {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalHtml;
+        }
+        errorBox.textContent =
+          getLang() === "en"
+            ? "Could not send reservation right now. Please call +998 71 200-88-99."
+            : "Bronni yuborishda xatolik yuz berdi. Iltimos, +998 71 200-88-99 raqamiga qo‘ng‘iroq qiling.";
+        errorBox.classList.remove("hidden");
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalHtml;
+      }
       if (formFieldsWrap) formFieldsWrap.classList.add("hidden");
       successBox.classList.remove("hidden");
       successBox.innerHTML = `
@@ -1070,11 +1148,12 @@
     const success = document.getElementById("cupping-success");
     const errEl = document.getElementById("cupping-error");
 
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const nameInput = document.getElementById("cupping-name");
       const phoneInput = document.getElementById("cupping-phone");
       const countSelect = document.getElementById("cupping-count");
+      const submitBtn = form.querySelector("button[type='submit']");
 
       const name = (nameInput && nameInput.value || "").trim();
       const phone = (phoneInput && phoneInput.value || "").trim();
@@ -1094,6 +1173,33 @@
       }
 
       errEl.classList.add("hidden");
+      const originalHtml = submitBtn ? submitBtn.innerHTML : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<span class="material-symbols-outlined animate-spin text-[18px]">progress_activity</span><span>${
+          getLang() === "en" ? "Sending..." : "Yuborilmoqda..."
+        }</span>`;
+      }
+
+      try {
+        await sendToTelegram("cupping", { name, phone, count });
+      } catch {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalHtml;
+        }
+        errEl.textContent =
+          getLang() === "en"
+            ? "Could not send registration right now. Please call +998 71 200-88-99."
+            : "Arizani yuborishda xatolik yuz berdi. Iltimos, +998 71 200-88-99 raqamiga qo‘ng‘iroq qiling.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalHtml;
+      }
       fields.classList.add("hidden");
       success.classList.remove("hidden");
       const detail = document.getElementById("cupping-success-detail");
