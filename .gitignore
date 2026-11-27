@@ -1,0 +1,4 @@
+.netlify
+dist/
+*.zip
+stitch_tashkent_cafe_website/

@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Menyu — Hearth Roast &amp; Cafe Toshkent</title>
+  <meta name="description" content="Hearth Roast &amp; Cafe to‘liq menyusi: specialty qahvalar, hunarmand kruassanlar, all-day nonushtalar, choylar va uyda damlash uchun qovurilgan qahva donlari."/>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..700&family=Plus+Jakarta+Sans:wght@300..800&display=swap"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <script defer src="js/app.js"></script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+  <!-- HEADER -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(28,25,23,0.05)]">
+    <div class="h-20 w-full max-w-[1280px] mx-auto px-margin md:px-margin-lg flex items-center justify-between gap-gutter">
+      <a class="flex items-center gap-space-sm shrink-0" href="index.html">
+        <img alt="Hearth Roast &amp; Cafe Logo" class="h-9 w-9 object-contain" src="assets/logo.svg"/>
+        <span class="flex flex-col">
+          <span class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-none">Hearth</span>
+          <span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary mt-0.5">Roast &amp; Cafe</span>
+        </span>
+      </a>
+
+      <nav aria-label="Asosiy navigatsiya" class="hidden lg:flex items-center gap-space-xs p-space-xs rounded-full bg-surface-container-low">
+        <a class="whitespace-nowrap px-space-md py-space-sm rounded-full font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-i18n="nav.home" href="index.html">Bosh sahifa</a>
+        <a aria-current="page" class="whitespace-nowrap px-space-md py-space-sm rounded-full transition-colors bg-secondary-container text-on-secondary-container font-title-md" data-i18n="nav.menu" href="menyu.html">Menyu</a>
+        <a class="whitespace-nowrap px-space-md py-space-sm rounded-full font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-i18n="nav.about" href="biz-haqimizda.html">Biz haqimizda</a>
+        <a class="whitespace-nowrap px-space-md py-space-sm rounded-full font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-i18n="nav.gallery" href="galereya.html">Galereya</a>
+        <a class="whitespace-nowrap px-space-md py-space-sm rounded-full font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-i18n="nav.booking" href="stol-bron-qilish.html">Stol bron qilish</a>
+      </nav>
+
+      <div class="flex items-center gap-space-sm md:gap-space-md">
+        <a class="hidden xl:flex items-center gap-space-xs font-label-md text-label-md text-secondary hover:text-primary transition-colors whitespace-nowrap" href="tel:+998712008899">
+          <span class="material-symbols-outlined text-[18px]">call</span>
+          <span>+998 71 200-88-99</span>
+        </a>
+        <div aria-label="Tilni tanlash" class="hidden sm:flex items-center p-space-xs rounded-full bg-surface-container-high" role="group">
+          <button class="px-space-sm py-0.5 rounded-full font-label-sm text-label-sm transition-all cursor-pointer" data-lang-btn="uz" type="button">UZ</button>
+          <button class="px-space-sm py-0.5 rounded-full font-label-sm text-label-sm transition-all cursor-pointer" data-lang-btn="en" type="button">EN</button>
+        </div>
+        <a class="hidden sm:inline-flex items-center justify-center px-space-md py-space-sm rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container hover:text-on-primary-container shadow-[0_8px_16px_-4px_rgba(245,190,0,0.25)] transition-all whitespace-nowrap" data-i18n="nav.bookCta" href="stol-bron-qilish.html">Stol band qilish</a>
+        <button aria-label="Savatni ochish" class="relative w-10 h-10 rounded-full bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface flex items-center justify-center transition-colors" data-cart-open type="button">
+          <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+          <span class="hidden absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-primary text-on-primary font-label-sm text-[11px] flex items-center justify-center shadow-sm" data-cart-badge>0</span>
+        </button>
+        <button aria-controls="mobile-drawer" aria-expanded="false" aria-label="Menyuni ochish" class="lg:hidden w-10 h-10 rounded-lg bg-surface-container-high hover:bg-surface-variant text-on-surface flex items-center justify-center transition-colors" id="mobile-menu-btn" type="button">
+          <span class="material-symbols-outlined text-[22px]">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div aria-modal="true" class="fixed inset-0 z-[65] hidden lg:hidden" id="mobile-drawer" role="dialog">
+    <div class="fixed inset-0 bg-on-background/45 backdrop-blur-xs" id="mobile-drawer-backdrop"></div>
+    <nav aria-label="Mobil navigatsiya" class="drawer-panel translate-x-full fixed right-0 top-0 bottom-0 w-72 max-w-[85vw] bg-surface shadow-2xl p-6 flex flex-col justify-between z-10" data-drawer-panel>
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <img alt="Hearth Logo" class="h-7 w-7" src="assets/logo.svg"/>
+            <span class="font-headline-sm text-headline-sm text-on-surface">Hearth</span>
+          </div>
+          <button aria-label="Yopish" class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface" id="mobile-drawer-close" type="button">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <a class="px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high font-label-lg" data-i18n="nav.home" href="index.html">Bosh sahifa</a>
+          <a aria-current="page" class="px-4 py-3 rounded-xl bg-secondary-container text-on-secondary-container font-title-md" data-i18n="nav.menu" href="menyu.html">Menyu</a>
+          <a class="px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high font-label-lg" data-i18n="nav.about" href="biz-haqimizda.html">Biz haqimizda</a>
+          <a class="px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high font-label-lg" data-i18n="nav.gallery" href="galereya.html">Galereya</a>
+          <a class="px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high font-label-lg" data-i18n="nav.booking" href="stol-bron-qilish.html">Stol bron qilish</a>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-low">
+          <span class="font-label-md text-secondary">Til / Language</span>
+          <div class="flex items-center p-1 rounded-full bg-surface-container-high">
+            <button class="px-3 py-1 rounded-full font-label-sm" data-lang-btn="uz" type="button">UZ</button>
+            <button class="px-3 py-1 rounded-full font-label-sm" data-lang-btn="en" type="button">EN</button>
+          </div>
+        </div>
+      </div>
+      <div class="space-y-3 pt-4 border-t border-outline-variant/40">
+        <a class="flex items-center gap-2 text-secondary font-label-md" href="tel:+998712008899">
+          <span class="material-symbols-outlined text-[18px] text-primary">call</span>
+          <span>+998 71 200-88-99</span>
+        </a>
+        <a class="w-full inline-flex items-center justify-center py-3 rounded-xl bg-primary text-on-primary font-label-lg shadow-md" data-i18n="nav.bookCta" href="stol-bron-qilish.html">Stol band qilish</a>
+      </div>
+    </nav>
+  </div>
+
+  <main class="w-full pt-20 bg-surface">
+    <div class="flex flex-col w-full">
+      <!-- Top Curated Banner -->
+      <section class="relative w-full bg-surface-container-low overflow-hidden pb-space-xl pt-space-lg">
+        <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-primary/5 blur-3xl pointer-events-none"></div>
+        <div class="absolute left-1/3 bottom-0 w-80 h-80 rounded-full bg-tertiary-fixed-dim/15 blur-2xl pointer-events-none"></div>
+        <div class="max-w-[1280px] mx-auto px-margin md:px-margin-lg w-full space-y-space-md">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+            <div class="space-y-space-xs max-w-2xl">
+              <div class="flex items-center gap-space-xs">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-primary"></span>
+                <span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold" data-i18n="menu.eyebrow">Toshkent Artizan Qovurishxonasi</span>
+                <span class="text-outline-variant">•</span>
+                <span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary" data-i18n="menu.season">Mavsum 2026</span>
+              </div>
+              <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface tracking-tight" data-i18n="menu.title">Bizning Nafis Menyu</h1>
+              <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl" data-i18n="menu.sub">
+                Har bir qultum va taomda haqiqiy mahorat uyg‘unligi. Tosh pechimizdan chiqqan issiq nonlar, nordon xamirturush va yangi qovurilgan saralangan donlar.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-space-xs md:justify-end">
+              <div class="flex items-center gap-space-xs px-space-md py-space-sm bg-surface-container-lowest rounded-full shadow-[0_4px_16px_-4px_rgba(28,25,23,0.06)]">
+                <span class="material-symbols-outlined text-[18px] text-primary">local_fire_department</span>
+                <span class="font-label-md text-label-md text-on-surface">Har tong 07:30 da qovuriladi</span>
+              </div>
+              <div class="flex items-center gap-space-xs px-space-md py-space-sm bg-surface-container-lowest rounded-full shadow-[0_4px_16px_-4px_rgba(28,25,23,0.06)]">
+                <span class="material-symbols-outlined text-[18px] text-tertiary">bakery_dining</span>
+                <span class="font-label-md text-label-md text-on-surface">100% Organik sut va un</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Search + Filter Pills -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md pt-space-xs">
+            <div class="flex items-center gap-space-xs overflow-x-auto pb-1 no-scrollbar scroll-smooth" id="categoryFilterBar">
+              <button class="category-pill whitespace-nowrap px-space-md py-space-sm rounded-full font-label-lg text-label-lg bg-primary text-on-primary shadow-[0_4px_12px_rgba(245,190,0,0.25)] transition-all flex items-center gap-space-xs" data-cat="all" type="button">
+                <span class="material-symbols-outlined text-[18px]">restaurant_menu</span>
+                <span data-i18n="menu.catAll">Barchasi</span>
+              </button>
+              <button class="category-pill whitespace-nowrap px-space-md py-space-sm rounded-full font-label-lg text-label-lg bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-all flex items-center gap-space-xs" data-cat="specialty" type="button">
+                <span class="material-symbols-outlined text-[18px]">coffee</span>
+                <span data-i18n="menu.catSpecialty">Specialty Qahvalar</span>
+              </button>
+              <button class="category-pill whitespace-nowrap px-space-md py-space-sm rounded-full font-label-lg text-label-lg bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-all flex items-center gap-space-xs" data-cat="drinks" type="button">
+                <span class="material-symbols-outlined text-[18px]">local_cafe</span>
+                <span data-i18n="menu.catDrinks">Ichimliklar</span>
+              </button>
+              <button class="category-pill whitespace-nowrap px-space-md py-space-sm rounded-full font-label-lg text-label-lg bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-all flex items-center gap-space-xs" data-cat="breakfast" type="button">
+                <span class="material-symbols-outlined text-[18px]">egg_alt</span>
+                <span data-i18n="menu.catBreakfast">Nonushtalar</span>
+              </button>
+              <button class="category-pill whitespace-nowrap px-space-md py-space-sm rounded-full font-label-lg text-label-lg bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-all flex items-center gap-space-xs" data-cat="pastry" type="button">
+                <span class="material-symbols-outlined text-[18px]">cake</span>
+                <span data-i18n="menu.catPastry">Shirinliklar va Pishiriqlar</span>
+              </button>
+              <button class="category-pill whitespace-nowrap px-space-md py-space-sm rounded-full font-label-lg text-label-lg bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-all flex items-center gap-space-xs" data-cat="tea" type="button">
+                <span class="material-symbols-outlined text-[18px]">emoji_food_beverage</span>
+                <span data-i18n="menu.catTea">Choy va Limonadlar</span>
+              </button>
+              <button class="category-pill whitespace-nowrap px-space-md py-space-sm rounded-full font-label-lg text-label-lg bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-all flex items-center gap-space-xs" data-cat="beans" type="button">
+                <span class="material-symbols-outlined text-[18px]">inventory_2</span>
+                <span data-i18n="menu.catBeans">Qovurilgan Donlar</span>
+              </button>
+            </div>
+            <div class="relative w-full lg:w-72 shrink-0">
+              <span class="material-symbols-outlined absolute left-3 top-2.5 text-secondary text-[20px]">search</span>
+              <input aria-label="Menyudan qidirish" class="w-full pl-10 pr-4 py-2 rounded-full bg-surface-container-lowest text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" data-i18n-placeholder="menu.searchPlaceholder" id="menu-search-input" placeholder="Menyudan qidirish (masalan: V60, kruassan)..." type="search"/>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Menu Grid Layout -->
+      <div class="max-w-[1280px] mx-auto px-margin md:px-margin-lg w-full py-space-xl space-y-space-xl">
+        <div class="hidden text-center py-12 rounded-2xl bg-surface-container-low space-y-2" id="menu-empty-state">
+          <span class="material-symbols-outlined text-[36px] text-secondary">search_off</span>
+          <p class="font-title-lg text-title-lg text-on-surface">Hech qanday taom yoki ichimlik topilmadi</p>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">Boshqa kalit so‘z yoki toifani tanlab ko‘ring.</p>
+        </div>
+
+        <!-- SECTION 1: Specialty Qahvalar -->
+        <section class="menu-section space-y-space-lg" data-section="specialty drinks" id="specialty">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm">
+            <div>
+              <div class="flex items-center gap-space-xs">
+                <span class="text-primary font-headline-sm text-headline-sm font-semibold">01</span>
+                <span class="font-label-md text-label-md tracking-wider uppercase text-secondary">To‘g‘ridan-to‘g‘ri Fermerlardan</span>
+              </div>
+              <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Specialty Qahvalar</h2>
+              <p class="font-body-md text-body-md text-on-surface-variant mt-1">Har bir don mikro-partiyalarda qovurilib, uning asl mevali yoki shokoladli xarakteri saqlanadi.</p>
+            </div>
+            <div class="flex items-center gap-space-sm text-on-surface-variant font-label-sm text-label-sm">
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-tertiary"></span> Kislotalilik darajasi</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary"></span> 100% Arabika</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+            <!-- Coffee 1 -->
+            <article class="menu-item-card bg-surface-container-lowest rounded-xl p-space-md shadow-warm-rest hover:shadow-warm-hover transition-all flex flex-col justify-between group">
+              <div class="space-y-space-sm">
+                <div class="relative w-full h-44 rounded-lg overflow-hidden bg-surface-container">
+                  <img alt="Oltin kremli Espresso Single va Double sopol piyolada" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" src="assets/images/espresso.jpg"/>
+                  <span class="absolute top-space-xs right-space-xs px-space-sm py-0.5 rounded-full bg-inverse-surface/85 backdrop-blur text-inverse-on-surface font-label-sm text-label-sm">93°C ekstraksiya</span>
+                </div>
+                <div class="flex items-start justify-between gap-space-xs pt-1">
+                  <div>
+                    <h3 class="font-title-lg text-title-lg text-on-surface">Espresso Single / Double</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Klassik quyuq, baxmal kremli espresso</p>
+                  </div>
+                  <div class="text-right">
+                    <span class="font-title-md text-title-md text-primary whitespace-nowrap">22,000 / 28,000</span>
+                    <span class="block font-label-sm text-label-sm text-secondary">so‘m</span>
+                  </div>
+                </div>
+                <div class="p-space-sm bg-surface-container-low rounded-lg space-y-space-xs">
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+                    <span class="text-secondary font-semibold">Don:</span>
+                    <span class="text-on-surface font-medium">Braziliya Cerrado • Natural</span>
+                  </div>
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+                    <span class="text-secondary font-semibold">Kislotalilik:</span>
+                    <div class="flex items-center gap-1">
+                      <span class="w-2 h-2 rounded-full bg-primary"></span><span class="w-2 h-2 rounded-full bg-primary"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap gap-1 pt-1">
+                    <span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm">Qora shokolad</span>
+                    <span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm">Qovurilgan findiq</span>
+                  </div>
+                </div>
+              </div>
+              <div class="pt-space-md flex items-center justify-between">
+                <span class="font-label-sm text-label-sm text-secondary">30ml / 60ml</span>
+                <button class="px-space-md py-1.5 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-colors flex items-center gap-1" data-add-to-cart data-item-id="espresso-double" data-item-image="assets/images/espresso.jpg" data-item-name="Espresso Double" data-item-price="28000" type="button">
+                  <span class="material-symbols-outlined text-[16px]">add</span> Qo‘shish
+                </button>
+              </div>
+            </article>
+
+            <!-- Coffee 2 -->
+            <article class="menu-item-card bg-surface-container-lowest rounded-xl p-space-md shadow-warm-rest hover:shadow-warm-hover transition-all flex flex-col justify-between group">
+              <div class="space-y-space-sm">
+                <div class="relative w-full h-44 rounded-lg overflow-hidden bg-surface-container">
+                  <img alt="Issiq Americano va Long Black qahvasi sopol chashkada" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" src="assets/images/americano.jpg"/>
+                  <span class="absolute top-space-xs right-space-xs px-space-sm py-0.5 rounded-full bg-inverse-surface/85 backdrop-blur text-inverse-on-surface font-label-sm text-label-sm">Toza tog‘ suvi</span>
+                </div>
+                <div class="flex items-start justify-between gap-space-xs pt-1">
+                  <div>
+                    <h3 class="font-title-lg text-title-lg text-on-surface">Americano / Long Black</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Yumshoq, boy aromali qora qahva</p>
+                  </div>
+                  <div class="text-right">
+                    <span class="font-title-md text-title-md text-primary whitespace-nowrap">28,000</span>
+                    <span class="block font-label-sm text-label-sm text-secondary">so‘m</span>
+                  </div>
+                </div>
+                <div class="p-space-sm bg-surface-container-low rounded-lg space-y-space-xs">
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+                    <span class="text-secondary font-semibold">Don:</span>
+                    <span class="text-on-surface font-medium">Kolumbiya Huila • Yuvilgan</span>
+                  </div>
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+                    <span class="text-secondary font-semibold">Kislotalilik:</span>
+                    <div class="flex items-center gap-1">
+                      <span class="w-2 h-2 rounded-full bg-primary"></span><span class="w-2 h-2 rounded-full bg-primary"></span><span class="w-2 h-2 rounded-full bg-primary"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap gap-1 pt-1">
+                    <span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm">Qizil olma</span>
+                    <span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm">Karamel</span>
+                    <span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm">Kakao</span>
+                  </div>
+                </div>
+              </div>
+              <div class="pt-space-md flex items-center justify-between">
+                <span class="font-label-sm text-label-sm text-secondary">220ml</span>
+                <button class="px-space-md py-1.5 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-colors flex items-center gap-1" data-add-to-cart data-item-id="americano" data-item-image="assets/images/americano.jpg" data-item-name="Americano / Long Black" data-item-price="28000" type="button">
+                  <span class="material-symbols-outlined text-[16px]">add</span> Qo‘shish
+                </button>
+              </div>
+            </article>
+
+            <!-- Coffee 3 -->
+            <article class="menu-item-card bg-surface-container-lowest rounded-xl p-space-md shadow-warm-rest hover:shadow-warm-hover transition-all flex flex-col justify-between group">
+              <div class="space-y-space-sm">
+                <div class="relative w-full h-44 rounded-lg overflow-hidden bg-surface-container">
+                  <img alt="Rozetta latte-art naqshli Cappuccino va Velvet Flat White" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" src="assets/images/cappuccino.jpg"/>
+                  <span class="absolute top-space-xs right-space-xs px-space-sm py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm">Xit sotuv</span>
+                </div>
+                <div class="flex items-start justify-between gap-space-xs pt-1">
+                  <div>
+                    <h3 class="font-title-lg text-title-lg text-on-surface">Cappuccino &amp; Velvet Flat White</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Ipakdek mayin sut ko‘pigi va qalin espresso</p>
+                  </div>
+                  <div class="text-right">
+                    <span class="font-title-md text-title-md text-primary whitespace-nowrap">35,000 / 38,000</span>
+                    <span class="block font-label-sm text-label-sm text-secondary">so‘m</span>
+                  </div>
+                </div>
+                <div class="p-space-sm bg-surface-container-low rounded-lg space-y-space-xs">
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+                    <span class="text-secondary font-semibold">Don:</span>
+                    <span class="text-on-surface font-medium">Hearth House Blend</span>
+                  </div>
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+                    <span class="text-secondary font-semibold">Kislotalilik:</span>
+                    <div class="flex items-center gap-1">
+                      <span class="w-2 h-2 rounded-full bg-primary"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap gap-1 pt-1">
+                    <span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm">Sutli shokolad</span>
+                    <span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm">Shirin krem</span>
+                  </div>
+                </div>
+              </div>
+              <div class="pt-space-md flex items-center justify-between">
+                <span class="font-label-sm text-label-sm text-secondary">180ml / 240ml</span>
+                <button class="px-space-md py-1.5 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-colors flex items-center gap-1" data-add-to-cart data-item-id="velvet-flat-white" data-item-image="assets/images/cappuccino.jpg" data-item-name="Velvet Flat White" data-item-price="38000" type="button">
+                  <span class="material-symbols-outlined text-[16px]">add</span> Qo‘shish
+                </button>
+              </div>
+            </article>
+
+            <!-- Coffee 4 -->
+            <article class="menu-item-card bg-surface-container-lowest rounded-xl p-space-md shadow-warm-rest hover:shadow-warm-hover transition-all flex flex-col justify-between group">
+              <div class="space-y-space-sm">
+                <div class="relative w-full h-44 rounded-lg overflow-hidden bg-surface-container">
+                  <img alt="Tuzli karamel sousli Salted Caramel Macchiato muzli stakanda" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" src="assets/images/salted-caramel.jpg"/>
+                  <span class="absolute top-space-xs right-space-xs px-space-sm py-0.5 rounded-full bg-tertiary text-on-tertiary font-label-sm text-label-sm">Mualliflik retsepti</span>
+                </div>
+                <div class="flex items-start justify-between gap-space-xs pt-1">
+                  <div>
+                    <h3 class="font-title-lg text-title-lg text-on-surface">Salted Caramel Macchiato</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">O‘zimiz tayyorlagan tuzli sariyog‘li karamel</p>
+                  </div>
+                  <div class="text-right">
+                    <span class="font-title-md text-title-md text-primary whitespace-nowrap">42,000</span>
+                    <span class="block font-label-sm text-label-sm text-secondary">so‘m</span>
+                  </div>
+                </div>
+                <div class="p-space-sm bg-surface-container-low rounded-lg space-y-space-xs">
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+                    <span class="text-secondary font-semibold">Don:</span>
+                    <span class="text-on-surface font-medium">Braziliya Mogiana • Medium</span>
+                  </div>
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+                    <span class="text-secondary font-semibold">Kislotalilik:</span>
+                    <div class="flex items-center gap-1">
+                      <span class="w-2 h-2 rounded-full bg-primary"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap gap-1 pt-1">
+                    <span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm">Tuzli karamel</span>
+                    <span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm">Vanil pudingi</span>
+                  </div>
+                </div>
+              </div>
+              <div class="pt-space-md flex items-center justify-between">
+                <span class="font-label-sm text-label-sm text-secondary">300ml</span>
+                <button class="px-space-md py-1.5 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-colors flex items-center gap-1" data-add-to-cart data-item-id="salted-caramel-macchiato" data-item-image="assets/images/salted-caramel.jpg" data-item-name="Salted Caramel Macchiato" data-item-price="42000" type="button">
+                  <span class="material-symbols-outlined text-[16px]">add</span> Qo‘shish
+                </button>
+              </div>
+            </article>
+
+            <!-- Coffee 5 -->
+            <article class="menu-item-card bg-surface-container-lowest rounded-xl p-space-md shadow-warm-rest hover:shadow-warm-hover transition-all flex flex-col justify-between group">
+              <div class="space-y-space-sm">
+                <div class="relative w-full h-44 rounded-lg overflow-hidden bg-surface-container">
+                  <img alt="V60 qo'lda damlanadigan filtr qahva mis choynak bilan" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" src="assets/images/v60-filter.jpg"/>
+                  <span class="absolute top-space-xs right-space-xs px-space-sm py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm">Qo‘lda damlanadi</span>
+                </div>
+                <div class="flex items-start justify-between gap-space-xs pt-1">
+                  <div>
+                    <h3 class="font-title-lg text-title-lg text-on-surface">V60 / Aeropress Filter</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Keniya Nyeri yoki Efiopiya Yirgacheffe</p>
+                  </div>
+                  <div class="text-right">
+                    <span class="font-title-md text-title-md text-primary whitespace-nowrap">44,000</span>
+                    <span class="block font-label-sm text-label-sm text-secondary">so‘m</span>
+                  </div>
+                </div>
+                <div class="p-space-sm bg-surface-container-low rounded-lg space-y-space-xs">
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+                    <span class="text-secondary font-semibold">Kelib chiqishi:</span>
+                    <span class="text-on-surface font-medium">Efiopiya G1 / Keniya AA</span>
+                  </div>
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+                    <span class="text-secondary font-semibold">Kislotalilik:</span>
+                    <div class="flex items-center gap-1">
+                      <span class="w-2 h-2 rounded-full bg-primary"></span><span class="w-2 h-2 rounded-full bg-primary"></span><span class="w-2 h-2 rounded-full bg-primary"></span><span class="w-2 h-2 rounded-full bg-primary"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap gap-1 pt-1">
+                    <span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm">Bergamot</span>
+                    <span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm">Shaftoli</span>
+                    <span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm">Yasmin guli</span>
+                  </div>
+                </div>
+              </div>
+              <div class="pt-space-md flex items-center justify-between">
+                <span class="font-label-sm text-label-sm text-secondary">250ml</span>
+                <button class="px-space-md py-1.5 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-colors flex items-center gap-1" data-add-to-cart data-item-id="v60-filter" data-item-image="assets/images/v60-filter.jpg" data-item-name="V60 / Aeropress Filter" data-item-price="44000" type="button">
+                  <span class="material-symbols-outlined text-[16px]">add</span> Qo‘shish
+                </button>
+              </div>
+            </article>
+
+            <!-- Coffee 6 -->
+            <article class="menu-item-card bg-surface-container-lowest rounded-xl p-space-md shadow-warm-rest hover:shadow-warm-hover transition-all flex flex-col justify-between group">
+              <div class="space-y-space-sm">
+                <div class="relative w-full h-44 rounded-lg overflow-hidden bg-surface-container">
+                  <img alt="Muzli Cold Brew Tonic &amp; Citrus qonli apelsin va rozmarin bilan" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" src="assets/images/cold-brew.jpg"/>
+                  <span class="absolute top-space-xs right-space-xs px-space-sm py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">18 soat damlangan</span>
+                </div>
+                <div class="flex items-start justify-between gap-space-xs pt-1">
+                  <div>
+                    <h3 class="font-title-lg text-title-lg text-on-surface">Cold Brew Tonic &amp; Citrus</h3>
+                    <p class="font-body-sm text-body-sm text-on-surface-variant">Sovuq achitilgan qahva, tonik va qonli apelsin</p>
+                  </div>
+                  <div class="text-right">
+                    <span class="font-title-md text-title-md text-primary whitespace-nowrap">39,000</span>
+                    <span class="block font-label-sm text-label-sm text-secondary">so‘m</span>
+                  </div>
+                </div>
+                <div class="p-space-sm bg-surface-container-low rounded-lg space-y-space-xs">
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+                    <span class="text-secondary font-semibold">Don:</span>
+                    <span class="text-on-surface font-medium">Ruanda Nyamasheke • Anaerob</span>
+                  </div>
+                  <div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+                    <span class="text-secondary font-semibold">Kislotalilik:</span>
+                    <div class="flex items-center gap-1">
+                      <span class="w-2 h-2 rounded-full bg-primary"></span><span class="w-2 h-2 rounded-full bg-primary"></span><span class="w-2 h-2 rounded-full bg-primary"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span><span class="w-2 h-2 rounded-full bg-surface-container-highest"></span>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap gap-1 pt-1">
+                    <span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm">Sitrus</span>
+                    <span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm">Yovvoyi malina</span>
+                  </div>
+                </div>
+              </div>
+              <div class="pt-space-md flex items-center justify-between">
+                <span class="font-label-sm text-label-sm text-secondary">330ml</span>
+                <button class="px-space-md py-1.5 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-colors flex items-center gap-1" data-add-to-cart data-item-id="cold-brew-tonic" data-item-image="assets/images/cold-brew.jpg" data-item-name="Cold Brew Tonic &amp; Citrus" data-item-price="39000" type="button">
+                  <span class="material-symbols-outlined text-[16px]">add</span> Qo‘shish
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION 2: Yangi Pishiriqlar & Shirinliklar -->
+        <section class="menu-section space-y-space-lg" data-section="pastry" id="pastry">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm">
+            <div>
+              <div class="flex items-center gap-space-xs">
+                <span class="text-primary font-headline-sm text-headline-sm font-semibold">02</span>
+                <span class="font-label-md text-label-md tracking-wider uppercase text-secondary">Hunarmand Novvoyxona</span>
+              </div>
+              <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Yangi Pishiriqlar &amp; Shirinliklar</h2>
+              <p class="font-body-md text-body-md text-on-surface-variant mt-1">Har kuni ertalab 06:00 da tabiiy 82% fransuz sariyog‘i bilan qatlam-qatlam qilib pishiriladi.</p>
+            </div>
+            <span class="px-space-md py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm self-start md:self-auto">Kuniga 2 marta issiq chiqadi</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+            <article class="menu-item-card bg-surface-container-lowest rounded-xl p-space-md shadow-warm-rest hover:shadow-warm-hover transition-all flex flex-col justify-between group">
+              <div class="space-y-space-sm">
+                <div class="relative w-full h-48 rounded-lg overflow-hidden bg-surface-container">
+                  <img alt="Qarsildoq Fransuz Klassik Kruassani sopol tarelkada" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" src="assets/images/french-croissant.jpg"/>
+                  <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-surface/90 backdrop-blur font-label-sm text-on-surface">82% sariyog‘</span>
+                </div>
+                <div>
+                  <h3 class="font-title-lg text-title-lg text-on-surface">Fransuz Klassik Kruassani</h3>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Qarsildoq qatlamli, ichi havodor va sariyog‘ hidiga to‘la an’anaviy viennoiserie.</p>
+                </div>
+              </div>
+              <div class="pt-space-md flex items-center justify-between">
+                <div><span class="font-title-md text-title-md text-primary">26,000</span><span class="font-label-sm text-secondary"> so‘m</span></div>
+                <button class="px-space-md py-1.5 rounded-lg bg-surface-container-high text-on-surface font-label-md hover:bg-primary hover:text-on-primary transition-colors flex items-center gap-1" data-add-to-cart data-item-id="classic-croissant" data-item-image="assets/images/french-croissant.jpg" data-item-name="Fransuz Klassik Kruassani" data-item-price="26000" type="button">
+                  <span class="material-symbols-outlined text-[16px]">add</span> Olish
+                </button>
+              </div>
+            </article>
+
+            <article class="menu-item-card bg-surface-container-lowest rounded-xl p-space-md shadow-warm-rest hover:shadow-warm-hover transition-all flex flex-col justify-between group">
+              <div class="space-y-space-sm">
+                <div class="relative w-full h-48 rounded-lg overflow-hidden bg-surface-container">
+                  <img alt="Belgiya shokolad ganashli Shokoladli Cruffin" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" src="assets/images/chocolate-cruffin.jpg"/>
+                  <span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-primary text-on-primary font-label-sm">Sevimli</span>
+                </div>
+                <div>
+                  <h3 class="font-title-lg text-title-lg text-on-surface">Shokoladli Cruffin</h3>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Kruassan va mafin uyg‘unligi, ichida quyuq Belgiya ganashi va shakar kukunlari.</p>
+                </div>
+              </div>
+              <div class="pt-space-md flex items-center justify-between">
+                <div><span class="font-title-md text-title-md text-primary">34,000</span><span class="font-label-sm text-secondary"> so‘m</span></div>
+                <button class="px-space-md py-1.5 rounded-lg bg-surface-container-high text-on-surface font-label-md hover:bg-primary hover:text-on-primary transition-colors flex items-center gap-1" data-add-to-cart data-item-id="chocolate-cruffin" data-item-image="assets/images/chocolate-cruffin.jpg" data-item-name="Shokoladli Cruffin" data-item-price="34000" type="button">
+                  <span class="material-symbols-outlined text-[16px]">add</span> Olish
+                </button>
+              </div>
+            </article>
+
+            <article class="menu-item-card bg-surface-container-lowest rounded-xl p-space-md shadow-warm-rest hover:shadow-warm-hover transition-all flex flex-col justify-between group">
+              <div class="space-y-space-sm">
+                <div class="relative w-full h-48 rounded-lg overflow-hidden bg-surface-container">
+                  <img alt="Malina sousli San Sebastian Cheesecake bo'lagi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" src="assets/images/san-sebastian.jpg"/>
+                  <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-surface/90 backdrop-blur font-label-sm text-on-surface">Krem pishloq</span>
+                </div>
+                <div>
+                  <h3 class="font-title-lg text-title-lg text-on-surface">San Sebastian Cheesecake</h3>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Karamellangan qobiq va eriydigan markaz, yangi nordon malina sousi bilan.</p>
+                </div>
+              </div>
+              <div class="pt-space-md flex items-center justify-between">
+                <div><span class="font-title-md text-title-md text-primary">48,000</span><span class="font-label-sm text-secondary"> so‘m</span></div>
+                <button class="px-space-md py-1.5 rounded-lg bg-surface-container-high text-on-surface font-label-md hover:bg-primary hover:text-on-primary transition-colors flex items-center gap-1" data-add-to-cart data-item-id="san-sebastian" data-item-image="assets/images/san-sebastian.jpg" data-item-name="San Sebastian Cheesecake" data-item-price="48000" type="button">
+                  <span class="material-symbols-outlined text-[16px]">add</span> Olish
+                </button>
+              </div>
+            </article>
+
+            <article class="menu-item-card bg-surface-container-lowest rounded-xl p-space-md shadow-warm-rest hover:shadow-warm-hover transition-all flex flex-col justify-between group">
+              <div class="space-y-space-sm">
+                <div class="relative w-full h-48 rounded-lg overflow-hidden bg-surface-container">
+                  <img alt="Qovurilgan bodom yaproqlari bilan Bodomli Tart" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" src="assets/images/almond-tart.jpg"/>
+                  <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-surface/90 backdrop-blur font-label-sm text-on-surface">Franjipan</span>
+                </div>
+                <div>
+                  <h3 class="font-title-lg text-title-lg text-on-surface">Bodomli Tart (Almond Tart)</h3>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Yupqa qum xamir, nozik franjipan kremi va qovurilgan yupqa bodom yaproqlari.</p>
+                </div>
+              </div>
+              <div class="pt-space-md flex items-center justify-between">
+                <div><span class="font-title-md text-title-md text-primary">38,000</span><span class="font-label-sm text-secondary"> so‘m</span></div>
+                <button class="px-space-md py-1.5 rounded-lg bg-surface-container-high text-on-surface font-label-md hover:bg-primary hover:text-on-primary transition-colors flex items-center gap-1" data-add-to-cart data-item-id="almond-tart" data-item-image="assets/images/almond-tart.jpg" data-item-name="Bodomli Tart" data-item-price="38000" type="button">
+                  <span class="material-symbols-outlined text-[16px]">add</span> Olish
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION 3: Nonushta & Engil Taomlar -->
+        <section class="menu-section space-y-space-lg" data-section="breakfast" id="breakfast">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm">
+            <div>
+              <div class="flex items-center gap-space-xs">
+                <span class="text-primary font-headline-sm text-headline-sm font-semibold">03</span>
+                <span class="font-label-md text-label-md tracking-wider uppercase text-secondary">Kun Bo‘yi Taomlar</span>
+              </div>
+              <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Nonushtalar (All-Day Breakfast)</h2>
+              <p class="font-body-md text-body-md text-on-surface-variant mt-1">Ertalab 08:00 dan kechki 22:00 gacha buyurtma qilishingiz mumkin bo‘lgan to‘yimli va muvozanatli taomlar.</p>
+            </div>
+            <div class="flex items-center gap-2 px-space-md py-1 rounded-full bg-surface-container-high text-on-surface font-label-sm">
+              <span class="material-symbols-outlined text-[16px] text-primary">schedule</span>
+              <span>Kun bo‘yi mavjud</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+            <article class="menu-item-card bg-surface-container-lowest rounded-xl p-space-lg shadow-warm-rest hover:shadow-warm-hover transition-all flex flex-col justify-between group">
+              <div class="space-y-space-md">
+                <div class="relative w-full h-56 rounded-lg overflow-hidden bg-surface-container">
+                  <img alt="Oltin briosh ustida Truffel yog'i bilan skrambl tuxumi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" src="assets/images/truffle-scramble.jpg"/>
+                  <div class="absolute top-space-xs left-space-xs px-space-sm py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur font-label-sm text-on-surface font-semibold flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px] text-tertiary">star</span> Oshpaz tavsiyasi
+                  </div>
+                </div>
+                <div>
+                  <div class="flex items-baseline justify-between gap-space-xs">
+                    <h3 class="font-headline-sm text-headline-sm text-on-surface">Truffel Skrambl &amp; Briosh</h3>
+                    <span class="font-headline-sm text-headline-sm text-primary whitespace-nowrap">52,000 <span class="font-label-sm text-secondary">so‘m</span></span>
+                  </div>
+                  <p class="font-body-md text-body-md text-on-surface-variant mt-2">Oltin tusli sariyog‘li briosh ustida mayin pishirilgan skrambl tuxumi, qora truffel moyi, yangi parmezan va mikrogreen ko‘katlari.</p>
+                </div>
+              </div>
+              <div class="pt-space-lg flex items-center justify-between">
+                <span class="font-body-sm text-body-sm text-on-surface-variant">320 gr • Issiq holatda</span>
+                <button class="px-space-lg py-space-sm rounded-lg bg-primary text-on-primary font-label-md hover:bg-primary-container transition-colors shadow-sm flex items-center gap-1" data-add-to-cart data-item-id="truffle-scramble" data-item-image="assets/images/truffle-scramble.jpg" data-item-name="Truffel Skrambl &amp; Briosh" data-item-price="52000" type="button">
+                  <span class="material-symbols-outlined text-[18px]">add_shopping_cart</span> Buyurtma
+                </button>
+              </div>
+            </article>
+
+            <article class="menu-item-card bg-surface-container-lowest rounded-xl p-space-lg shadow-warm-rest hover:shadow-warm-hover transition-all flex flex-col justify-between group">
+              <div class="space-y-space-md">
+                <div class="relative w-full h-56 rounded-lg overflow-hidden bg-surface-container">
+                  <img alt="Cho'yan tovada pishirilgan Sharqona Shakshuka feta pishlog'i bilan" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" src="assets/images/shakshuka.jpg"/>
+                  <div class="absolute top-space-xs left-space-xs px-space-sm py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur font-label-sm text-on-surface font-semibold flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px] text-primary">local_fire_department</span> Cho‘yan tovada
+                  </div>
+                </div>
+                <div>
+                  <div class="flex items-baseline justify-between gap-space-xs">
+                    <h3 class="font-headline-sm text-headline-sm text-on-surface">Sharqona Shakshuka</h3>
+                    <span class="font-headline-sm text-headline-sm text-primary whitespace-nowrap">48,000 <span class="font-label-sm text-secondary">so‘m</span></span>
+                  </div>
+                  <p class="font-body-md text-body-md text-on-surface-variant mt-2">Pishgan pomidor, qizil bulg‘or qalampiri va zira bilan dimlangan quyuq sous, ikkita oqayotgan tuxum, grek feta pishlog‘i va tosh pech noni.</p>
+                </div>
+              </div>
+              <div class="pt-space-lg flex items-center justify-between">
+                <span class="font-body-sm text-body-sm text-on-surface-variant">380 gr • Yangi non bilan</span>
+                <button class="px-space-lg py-space-sm rounded-lg bg-primary text-on-primary font-label-md hover:bg-primary-container transition-colors shadow-sm flex items-center gap-1" data-add-to-cart data-item-id="shakshuka" data-item-image="assets/images/shakshuka.jpg" data-item-name="Sharqona Shakshuka" data-item-price="48000" type="button">
+                  <span class="material-symbols-outlined text-[18px]">add_shopping_cart</span> Buyurtma
+                </button>
+              </div>
+            </article>
+
+            <article class="menu-item-card bg-surface-container-lowest rounded-xl p-space-lg shadow-warm-rest hover:shadow-warm-hover transition-all flex flex-col justify-between group">
+              <div class="space-y-space-md">
+                <div class="relative w-full h-56 rounded-lg overflow-hidden bg-surface-container">
+                  <img alt="Kokos suti va yangi qulupnayli Chia Puding shisha idishda" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" src="assets/images/chia-pudding.jpg"/>
+                  <div class="absolute top-space-xs left-space-xs px-space-sm py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur font-label-sm text-on-surface font-semibold flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px] text-tertiary">spa</span> Vegan • Glyutensiz
+                  </div>
+                </div>
+                <div>
+                  <div class="flex items-baseline justify-between gap-space-xs">
+                    <h3 class="font-headline-sm text-headline-sm text-on-surface">Chia Puding &amp; Qulupnay</h3>
+                    <span class="font-headline-sm text-headline-sm text-primary whitespace-nowrap">38,000 <span class="font-label-sm text-secondary">so‘m</span></span>
+                  </div>
+                  <p class="font-body-md text-body-md text-on-surface-variant mt-2">Kokos sutida bo‘ktirilgan organik chia urug‘lari, Chotqol tog‘ asali, yangi ezilgan qulupnayli kuli va qovurilgan bodom.</p>
+                </div>
+              </div>
+              <div class="pt-space-lg flex items-center justify-between">
+                <span class="font-body-sm text-body-sm text-on-surface-variant">240 gr • Sovutilgan</span>
+                <button class="px-space-lg py-space-sm rounded-lg bg-primary text-on-primary font-label-md hover:bg-primary-container transition-colors shadow-sm flex items-center gap-1" data-add-to-cart data-item-id="chia-pudding" data-item-image="assets/images/chia-pudding.jpg" data-item-name="Chia Puding &amp; Qulupnay" data-item-price="38000" type="button">
+                  <span class="material-symbols-outlined text-[18px]">add_shopping_cart</span> Buyurtma
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION 4: Choy va Mualliflik Limonadlari -->
+        <section class="menu-section space-y-space-lg" data-section="drinks tea" id="tea">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm">
+            <div>
+              <div class="flex items-center gap-space-xs">
+                <span class="text-primary font-headline-sm text-headline-sm font-semibold">04</span>
+                <span class="font-label-md text-label-md tracking-wider uppercase text-secondary">Tabiiy Damlamalar</span>
+              </div>
+              <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Choy va Mualliflik Limonadlari</h2>
+              <p class="font-body-md text-body-md text-on-surface-variant mt-1">Tog‘ giyohlari, yangi uzilgan rezavorlar va sovuq siqim sharbatlar.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+            <div class="menu-item-card p-space-md bg-surface-container-lowest rounded-xl flex items-center justify-between shadow-warm-rest hover:shadow-md transition-shadow gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span><h4 class="font-title-lg text-title-lg text-on-surface">Tog‘ Rayhoni &amp; Malina Choyi</h4></div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">Bo‘stonliq rayhoni, yovvoyi malina, asal va dolchin</p>
+                <span class="font-label-sm text-secondary">Choynak • 600ml</span>
+              </div>
+              <div class="text-right shrink-0 space-y-1.5">
+                <div><span class="font-title-md text-title-md text-primary whitespace-nowrap">32,000</span><span class="block font-label-sm text-secondary">so‘m</span></div>
+                <button class="px-3 py-1 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface font-label-sm transition-colors" data-add-to-cart data-item-id="basil-raspberry-tea" data-item-image="" data-item-name="Tog‘ Rayhoni &amp; Malina Choyi" data-item-price="32000" type="button">+ Qo‘shish</button>
+              </div>
+            </div>
+
+            <div class="menu-item-card p-space-md bg-surface-container-lowest rounded-xl flex items-center justify-between shadow-warm-rest hover:shadow-md transition-shadow gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-tertiary"></span><h4 class="font-title-lg text-title-lg text-on-surface">Matcha Latte (Uji, Yaponiya)</h4></div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">Seremonial darajadagi matcha, ko‘pirtirilgan suli suti</p>
+                <span class="font-label-sm text-secondary">Issiq yoki Muzli • 280ml</span>
+              </div>
+              <div class="text-right shrink-0 space-y-1.5">
+                <div><span class="font-title-md text-title-md text-primary whitespace-nowrap">42,000</span><span class="block font-label-sm text-secondary">so‘m</span></div>
+                <button class="px-3 py-1 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface font-label-sm transition-colors" data-add-to-cart data-item-id="matcha-latte" data-item-image="" data-item-name="Matcha Latte (Uji)" data-item-price="42000" type="button">+ Qo‘shish</button>
+              </div>
+            </div>
+
+            <div class="menu-item-card p-space-md bg-surface-container-lowest rounded-xl flex items-center justify-between shadow-warm-rest hover:shadow-md transition-shadow gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary-container"></span><h4 class="font-title-lg text-title-lg text-on-surface">Marakuya &amp; Yalpizli Limonad</h4></div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">Tabiiy marakuya pyuresi, yangi laym sharbati, gazlangan suv</p>
+                <span class="font-label-sm text-secondary">Muzli • 400ml</span>
+              </div>
+              <div class="text-right shrink-0 space-y-1.5">
+                <div><span class="font-title-md text-title-md text-primary whitespace-nowrap">36,000</span><span class="block font-label-sm text-secondary">so‘m</span></div>
+                <button class="px-3 py-1 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface font-label-sm transition-colors" data-add-to-cart data-item-id="passionfruit-lemonade" data-item-image="" data-item-name="Marakuya &amp; Yalpizli Limonad" data-item-price="36000" type="button">+ Qo‘shish</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: Qovurilgan Donlar (Uy uchun / Roasted Beans) -->
+        <section class="menu-section space-y-space-lg" data-section="beans" id="beans">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm">
+            <div>
+              <div class="flex items-center gap-space-xs">
+                <span class="text-primary font-headline-sm text-headline-sm font-semibold">05</span>
+                <span class="font-label-md text-label-md tracking-wider uppercase text-secondary">Uy uchun Roastery Katalogi</span>
+              </div>
+              <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Yangi Qovurilgan Qahva Donlari (250g)</h2>
+              <p class="font-body-md text-body-md text-on-surface-variant mt-1">Giesen W12A roasterimizda har hafta yangi qovuriladi. Buyurtmada filtr, espresso yoki jezva uchun maydalab beramiz.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+            <article class="menu-item-card rounded-xl bg-inverse-surface text-inverse-on-surface p-space-lg shadow-lg flex flex-col justify-between space-y-space-md">
+              <div class="space-y-space-sm">
+                <div class="flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full bg-primary/30 text-primary-fixed font-label-sm">Light Roast • Filter</span>
+                  <span class="font-label-sm text-tertiary-fixed">250g • SCA 88.5</span>
+                </div>
+                <h3 class="font-headline-sm text-headline-sm text-inverse-on-surface">Ethiopia Yirgacheffe G1</h3>
+                <p class="font-body-sm text-body-sm text-surface-variant/85">Yuvilgan (Washed) usul. Bergamot, yasmin guli va shirin sariq shaftoli notalari. V60 va Chemex uchun mukammal.</p>
+              </div>
+              <div class="flex items-center justify-between pt-space-sm border-t border-inverse-on-surface/15">
+                <span class="font-title-lg text-title-lg text-tertiary-fixed">145,000 so‘m</span>
+                <button class="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md hover:bg-primary-container transition-colors flex items-center gap-1" data-add-to-cart data-item-id="beans-ethiopia" data-item-image="assets/images/roaster-drum.jpg" data-item-name="Ethiopia Yirgacheffe G1 (250g)" data-item-price="145000" type="button">
+                  <span class="material-symbols-outlined text-[18px]">add</span> Savatga
+                </button>
+              </div>
+            </article>
+
+            <article class="menu-item-card rounded-xl bg-inverse-surface text-inverse-on-surface p-space-lg shadow-lg flex flex-col justify-between space-y-space-md">
+              <div class="space-y-space-sm">
+                <div class="flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full bg-primary/30 text-primary-fixed font-label-sm">Omni-Roast</span>
+                  <span class="font-label-sm text-tertiary-fixed">250g • SCA 86.7</span>
+                </div>
+                <h3 class="font-headline-sm text-headline-sm text-inverse-on-surface">Colombia Huila Supremo</h3>
+                <p class="font-body-sm text-body-sm text-surface-variant/85">Qizil olma, qizdirilgan karamel va qovurilgan yong‘oq muvozanati. Moka-pot, Aeropress va espresso uchun mos.</p>
+              </div>
+              <div class="flex items-center justify-between pt-space-sm border-t border-inverse-on-surface/15">
+                <span class="font-title-lg text-title-lg text-tertiary-fixed">135,000 so‘m</span>
+                <button class="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md hover:bg-primary-container transition-colors flex items-center gap-1" data-add-to-cart data-item-id="beans-colombia" data-item-image="assets/images/roaster-drum.jpg" data-item-name="Colombia Huila Supremo (250g)" data-item-price="135000" type="button">
+                  <span class="material-symbols-outlined text-[18px]">add</span> Savatga
+                </button>
+              </div>
+            </article>
+
+            <article class="menu-item-card rounded-xl bg-inverse-surface text-inverse-on-surface p-space-lg shadow-lg flex flex-col justify-between space-y-space-md">
+              <div class="space-y-space-sm">
+                <div class="flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full bg-primary/30 text-primary-fixed font-label-sm">Medium Roast • Espresso</span>
+                  <span class="font-label-sm text-tertiary-fixed">250g • SCA 87.2</span>
+                </div>
+                <h3 class="font-headline-sm text-headline-sm text-inverse-on-surface">Guatemala Antigua</h3>
+                <p class="font-body-sm text-body-sm text-surface-variant/85">Vulkanik tuproqdan olingan boy donlar. To‘q shokolad, kardamon va karamellangan shirinlik sutli ichimliklarga mos.</p>
+              </div>
+              <div class="flex items-center justify-between pt-space-sm border-t border-inverse-on-surface/15">
+                <span class="font-title-lg text-title-lg text-tertiary-fixed">140,000 so‘m</span>
+                <button class="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md hover:bg-primary-container transition-colors flex items-center gap-1" data-add-to-cart data-item-id="beans-guatemala" data-item-image="assets/images/roaster-drum.jpg" data-item-name="Guatemala Antigua (250g)" data-item-price="140000" type="button">
+                  <span class="material-symbols-outlined text-[18px]">add</span> Savatga
+                </button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Customization Box -->
+        <section class="w-full bg-surface-container rounded-2xl p-space-lg md:p-space-xl shadow-[0_8px_32px_-8px_rgba(28,25,23,0.08)]">
+          <div class="max-w-4xl mx-auto space-y-space-md">
+            <div class="text-center space-y-space-xs">
+              <div class="inline-flex items-center gap-1.5 px-space-md py-1 rounded-full bg-surface-container-highest text-secondary font-label-sm">
+                <span class="material-symbols-outlined text-[16px] text-primary">tune</span>
+                <span>Ichimlikni o‘zingizga moslang</span>
+              </div>
+              <h3 class="font-headline-md text-headline-md text-on-surface">Qo‘shimcha Opsiyalar va Don Tanlovi</h3>
+              <p class="font-body-md text-body-md text-on-surface-variant">Har bir kofe ichimligini ta’bingizga ko‘ra o‘zgartirib beramiz (savat ichida ham qo‘shishingiz mumkin).</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter pt-space-xs">
+              <div class="bg-surface-container-lowest rounded-xl p-space-md flex flex-col justify-between space-y-space-sm shadow-sm">
+                <div class="space-y-space-xs">
+                  <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container"><span class="material-symbols-outlined text-[20px]">grass</span></div>
+                  <h4 class="font-title-md text-title-md text-on-surface">O‘simlik Suti</h4>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">Laktozasiz va vegan ta’mlar: Barista Suli (Oat), Bodom (Almond) yoki Kokos suti.</p>
+                </div>
+                <div class="pt-space-xs flex items-center justify-between">
+                  <span class="font-label-md text-secondary">+10,000 so‘m</span>
+                  <span class="font-label-sm text-primary font-semibold">Barcha qahvalarga</span>
+                </div>
+              </div>
+              <div class="bg-surface-container-lowest rounded-xl p-space-md flex flex-col justify-between space-y-space-sm shadow-sm">
+                <div class="space-y-space-xs">
+                  <div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed"><span class="material-symbols-outlined text-[20px]">bedtime</span></div>
+                  <h4 class="font-title-md text-title-md text-on-surface">Dekof (Kofeinsiz)</h4>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">Shveysariya suv usulida (Swiss Water Process) kofeinsizlantirilgan 100% Kolumbiya doni.</p>
+                </div>
+                <div class="pt-space-xs flex items-center justify-between">
+                  <span class="font-label-md text-secondary">+6,000 so‘m</span>
+                  <span class="font-label-sm text-tertiary font-semibold">0% Kofein</span>
+                </div>
+              </div>
+              <div class="bg-surface-container-lowest rounded-xl p-space-md flex flex-col justify-between space-y-space-sm shadow-sm">
+                <div class="space-y-space-xs">
+                  <div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed"><span class="material-symbols-outlined text-[20px]">liquor</span></div>
+                  <h4 class="font-title-md text-title-md text-on-surface">Mualliflik Siropi</h4>
+                  <p class="font-body-sm text-body-sm text-on-surface-variant">Toshkent lavandasi, Madagaskar vanili, dolchinli karamel va qovurilgan yong‘oq.</p>
+                </div>
+                <div class="pt-space-xs flex items-center justify-between">
+                  <span class="font-label-md text-secondary">+8,000 so‘m</span>
+                  <span class="font-label-sm text-secondary font-semibold">100% Organik</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Delivery CTA Rail -->
+        <section class="relative w-full rounded-2xl bg-inverse-surface text-inverse-on-surface overflow-hidden p-space-lg md:p-space-xl">
+          <div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-primary/20 blur-3xl pointer-events-none"></div>
+          <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-space-lg">
+            <div class="space-y-space-xs max-w-xl text-center lg:text-left">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/25 text-primary-fixed font-label-sm">
+                <span class="material-symbols-outlined text-[16px]">moped</span>
+                <span>Tezkor yetkazib berish</span>
+              </div>
+              <h3 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-inverse-on-surface">Uyingizga yoki Ofisingizga Issiq Yetkazamiz</h3>
+              <p class="font-body-md text-body-md text-inverse-on-surface/80">Maxsus termoboxlar orqali qahvaning harorati va kruassanlarning qarsildoq qobig‘i to‘liq saqlanadi.</p>
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-space-md pt-2 text-inverse-on-surface/70 font-label-sm">
+                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-tertiary-fixed">timer</span> 25-40 daqiqa</span>
+                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-tertiary-fixed">eco</span> Eko qadoqlar</span>
+                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-tertiary-fixed">verified</span> Harorat kafolati</span>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center gap-space-sm w-full lg:w-auto">
+              <a class="w-full sm:w-auto px-space-xl py-space-md rounded-xl bg-primary text-on-primary font-label-lg hover:bg-primary-container transition-all text-center shadow-lg flex items-center justify-center gap-2" href="https://eda.yandex.uz" rel="noopener noreferrer" target="_blank">
+                <span class="material-symbols-outlined text-[20px]">delivery_dining</span>
+                <span>Yandex Eats orqali</span>
+              </a>
+              <a class="w-full sm:w-auto px-space-lg py-space-md rounded-xl bg-surface-container-high/20 hover:bg-surface-container-high/30 text-inverse-on-surface font-label-lg transition-colors text-center flex items-center justify-center gap-2" href="tel:+998712008899">
+                <span class="material-symbols-outlined text-[20px]">call</span>
+                <span>Takeaway Qo‘ng‘iroq</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="w-full bg-surface-container text-on-surface">
+    <div class="w-full max-w-[1280px] mx-auto px-margin md:px-margin-lg pt-space-xl pb-space-lg">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg pb-space-xl">
+        <div class="space-y-space-md">
+          <div class="flex items-center gap-space-sm">
+            <img alt="Hearth Roast &amp; Cafe Logo" class="h-8 w-8 object-contain" src="assets/logo.svg"/>
+            <span class="font-headline-sm text-headline-sm text-on-surface">Hearth</span>
+          </div>
+          <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed" data-i18n="footer.desc">
+            Toshkent markazidagi mualliflik qahvaxonasi va hunarmandchilik novvoyxonasi. Tosh pechda pishirilgan yangi nordon non va saralangan qahva donlari.
+          </p>
+          <div class="flex items-center gap-space-sm pt-space-xs">
+            <a aria-label="Instagram" class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:bg-primary hover:text-on-primary transition-colors" href="https://instagram.com/hearth.tashkent" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[18px]">photo_camera</span></a>
+            <a aria-label="Telegram" class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:bg-primary hover:text-on-primary transition-colors" href="https://t.me/hearth_tashkent" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[18px]">send</span></a>
+          </div>
+        </div>
+        <div class="space-y-space-sm">
+          <h3 class="font-title-lg text-title-lg text-on-surface" data-i18n="footer.hoursTitle">Ish tartibi</h3>
+          <div class="p-space-md rounded-xl bg-surface-container-low space-y-space-xs">
+            <p class="font-label-md text-label-md uppercase tracking-wider text-secondary" data-i18n="footer.everyDay">Har kuni</p>
+            <p class="font-headline-sm text-headline-sm text-primary">08:00 — 23:00</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant" data-i18n="footer.breakfast">All-Day Nonushta: 08:00 — 22:00</p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant" data-i18n="footer.roastNote">Oshxona 22:00 gacha • Qovurilgan don savdosi doimiy ochiq</p>
+          </div>
+        </div>
+        <div class="space-y-space-sm">
+          <h3 class="font-title-lg text-title-lg text-on-surface" data-i18n="footer.contactTitle">Manzil va aloqa</h3>
+          <div class="space-y-space-sm font-body-md text-body-md text-on-surface-variant">
+            <div class="flex items-start gap-space-sm"><span class="material-symbols-outlined text-primary text-[20px] mt-0.5">location_on</span><span data-i18n="footer.address">Toshkent shahri, Mirobod tumani, Taras Shevchenko ko‘chasi, 28-uy (Grand Mir mehmonxonasi yaqinida)</span></div>
+            <div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-primary text-[20px]">call</span><a class="text-on-surface hover:text-primary transition-colors" href="tel:+998712008899">+998 71 200-88-99</a></div>
+            <div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-primary text-[20px]">mail</span><a class="text-on-surface hover:text-primary transition-colors" href="mailto:salom@hearth.uz">salom@hearth.uz</a></div>
+          </div>
+        </div>
+        <div class="space-y-space-sm">
+          <h3 class="font-title-lg text-title-lg text-on-surface" data-i18n="footer.newsTitle">Yangiliklar byulleteni</h3>
+          <p class="font-body-sm text-body-sm text-on-surface-variant" data-i18n="footer.newsDesc">Mavsumiy yangi don hosili va yangi pishiriqlar haqida xabardor bo‘ling.</p>
+          <form class="space-y-space-xs" data-newsletter-form novalidate>
+            <input aria-label="Elektron pochta" class="w-full px-space-md py-space-sm rounded-lg bg-surface-container-lowest font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary shadow-[0_1px_4px_rgba(28,25,23,0.04)]" data-i18n-placeholder="footer.newsPlaceholder" placeholder="Elektron pochtangiz..." type="email"/>
+            <button class="w-full py-space-sm px-space-md rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors shadow-sm" data-i18n="footer.newsBtn" type="submit">Obuna bo‘lish</button>
+            <p class="hidden font-body-sm text-body-sm pt-1" data-newsletter-msg></p>
+          </form>
+        </div>
+      </div>
+      <div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md border-t border-outline-variant/40">
+        <p class="font-body-sm text-body-sm text-on-surface-variant text-center md:text-left" data-i18n="footer.copy">© 2026 Hearth Roast &amp; Cafe. Barcha huquqlar himoyalangan. Toshkent, O‘zbekiston.</p>
+        <div class="flex flex-wrap items-center justify-center gap-space-lg font-label-md text-label-md text-on-surface-variant">
+          <button class="hover:text-on-surface transition-colors cursor-pointer" data-i18n="footer.privacy" data-legal-modal="privacy" type="button">Maxfiylik siyosati</button>
+          <button class="hover:text-on-surface transition-colors cursor-pointer" data-i18n="footer.offer" data-legal-modal="offer" type="button">Ommaviy oferta</button>
+          <a class="hover:text-on-surface transition-colors" data-i18n="footer.school" href="biz-haqimizda.html#cupping">Barista maktabi</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

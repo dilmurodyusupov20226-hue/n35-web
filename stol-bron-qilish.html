@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stol bron qilish — Hearth Roast &amp; Cafe Toshkent</title>
+  <meta name="description" content="Toshkent, Taras Shevchenko ko‘chasi 28-uyda joylashgan Hearth Roast &amp; Cafe qahvaxonasida stolni onlayn band qiling."/>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..700&family=Plus+Jakarta+Sans:wght@300..800&display=swap"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <script defer src="js/app.js"></script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+  <!-- HEADER -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(28,25,23,0.05)]">
+    <div class="h-20 w-full max-w-[1280px] mx-auto px-margin md:px-margin-lg flex items-center justify-between gap-gutter">
+      <a class="flex items-center gap-space-sm shrink-0" href="index.html">
+        <img alt="Hearth Roast &amp; Cafe Logo" class="h-9 w-9 object-contain" src="assets/logo.svg"/>
+        <span class="flex flex-col">
+          <span class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-none">Hearth</span>
+          <span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary mt-0.5">Roast &amp; Cafe</span>
+        </span>
+      </a>
+
+      <nav aria-label="Asosiy navigatsiya" class="hidden lg:flex items-center gap-space-xs p-space-xs rounded-full bg-surface-container-low">
+        <a class="whitespace-nowrap px-space-md py-space-sm rounded-full font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-i18n="nav.home" href="index.html">Bosh sahifa</a>
+        <a class="whitespace-nowrap px-space-md py-space-sm rounded-full font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-i18n="nav.menu" href="menyu.html">Menyu</a>
+        <a class="whitespace-nowrap px-space-md py-space-sm rounded-full font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-i18n="nav.about" href="biz-haqimizda.html">Biz haqimizda</a>
+        <a class="whitespace-nowrap px-space-md py-space-sm rounded-full font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-i18n="nav.gallery" href="galereya.html">Galereya</a>
+        <a aria-current="page" class="whitespace-nowrap px-space-md py-space-sm rounded-full transition-colors bg-secondary-container text-on-secondary-container font-title-md" data-i18n="nav.booking" href="stol-bron-qilish.html">Stol bron qilish</a>
+      </nav>
+
+      <div class="flex items-center gap-space-sm md:gap-space-md">
+        <a class="hidden xl:flex items-center gap-space-xs font-label-md text-label-md text-secondary hover:text-primary transition-colors whitespace-nowrap" href="tel:+998712008899">
+          <span class="material-symbols-outlined text-[18px]">call</span>
+          <span>+998 71 200-88-99</span>
+        </a>
+        <div aria-label="Tilni tanlash" class="hidden sm:flex items-center p-space-xs rounded-full bg-surface-container-high" role="group">
+          <button class="px-space-sm py-0.5 rounded-full font-label-sm text-label-sm transition-all cursor-pointer" data-lang-btn="uz" type="button">UZ</button>
+          <button class="px-space-sm py-0.5 rounded-full font-label-sm text-label-sm transition-all cursor-pointer" data-lang-btn="en" type="button">EN</button>
+        </div>
+        <a class="hidden sm:inline-flex items-center justify-center px-space-md py-space-sm rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container hover:text-on-primary-container shadow-[0_8px_16px_-4px_rgba(245,190,0,0.25)] transition-all whitespace-nowrap" data-i18n="nav.bookCta" href="stol-bron-qilish.html">Stol band qilish</a>
+        <button aria-label="Savatni ochish" class="relative w-10 h-10 rounded-full bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface flex items-center justify-center transition-colors" data-cart-open type="button">
+          <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+          <span class="hidden absolute -top-1 -right-1 min-w-[20px] h-5 px-1 rounded-full bg-primary text-on-primary font-label-sm text-[11px] flex items-center justify-center shadow-sm" data-cart-badge>0</span>
+        </button>
+        <button aria-controls="mobile-drawer" aria-expanded="false" aria-label="Menyuni ochish" class="lg:hidden w-10 h-10 rounded-lg bg-surface-container-high hover:bg-surface-variant text-on-surface flex items-center justify-center transition-colors" id="mobile-menu-btn" type="button">
+          <span class="material-symbols-outlined text-[22px]">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div aria-modal="true" class="fixed inset-0 z-[65] hidden lg:hidden" id="mobile-drawer" role="dialog">
+    <div class="fixed inset-0 bg-on-background/45 backdrop-blur-xs" id="mobile-drawer-backdrop"></div>
+    <nav aria-label="Mobil navigatsiya" class="drawer-panel translate-x-full fixed right-0 top-0 bottom-0 w-72 max-w-[85vw] bg-surface shadow-2xl p-6 flex flex-col justify-between z-10" data-drawer-panel>
+      <div class="space-y-6">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <img alt="Hearth Logo" class="h-7 w-7" src="assets/logo.svg"/>
+            <span class="font-headline-sm text-headline-sm text-on-surface">Hearth</span>
+          </div>
+          <button aria-label="Yopish" class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface" id="mobile-drawer-close" type="button">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <a class="px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high font-label-lg" data-i18n="nav.home" href="index.html">Bosh sahifa</a>
+          <a class="px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high font-label-lg" data-i18n="nav.menu" href="menyu.html">Menyu</a>
+          <a class="px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high font-label-lg" data-i18n="nav.about" href="biz-haqimizda.html">Biz haqimizda</a>
+          <a class="px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high font-label-lg" data-i18n="nav.gallery" href="galereya.html">Galereya</a>
+          <a aria-current="page" class="px-4 py-3 rounded-xl bg-secondary-container text-on-secondary-container font-title-md" data-i18n="nav.booking" href="stol-bron-qilish.html">Stol bron qilish</a>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-low">
+          <span class="font-label-md text-secondary">Til / Language</span>
+          <div class="flex items-center p-1 rounded-full bg-surface-container-high">
+            <button class="px-3 py-1 rounded-full font-label-sm" data-lang-btn="uz" type="button">UZ</button>
+            <button class="px-3 py-1 rounded-full font-label-sm" data-lang-btn="en" type="button">EN</button>
+          </div>
+        </div>
+      </div>
+      <div class="space-y-3 pt-4 border-t border-outline-variant/40">
+        <a class="flex items-center gap-2 text-secondary font-label-md" href="tel:+998712008899">
+          <span class="material-symbols-outlined text-[18px] text-primary">call</span>
+          <span>+998 71 200-88-99</span>
+        </a>
+        <a class="w-full inline-flex items-center justify-center py-3 rounded-xl bg-primary text-on-primary font-label-lg shadow-md" data-i18n="nav.bookCta" href="stol-bron-qilish.html">Stol band qilish</a>
+      </div>
+    </nav>
+  </div>
+
+  <main class="w-full pt-20 bg-surface">
+    <div class="flex flex-col w-full">
+      <!-- Top Ambient Banner -->
+      <section class="relative w-full bg-surface-container-low overflow-hidden pt-space-xl pb-space-lg">
+        <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-primary/5 blur-3xl pointer-events-none"></div>
+        <div class="absolute left-10 -bottom-20 w-80 h-80 rounded-full bg-tertiary-fixed/30 blur-2xl pointer-events-none"></div>
+        <div class="max-w-[1280px] mx-auto px-margin md:px-margin-lg relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-end">
+            <div class="lg:col-span-8 space-y-space-sm">
+              <div class="inline-flex items-center gap-space-xs px-space-md py-1 rounded-full bg-secondary-container text-on-secondary-container">
+                <span class="material-symbols-outlined text-[16px]">table_restaurant</span>
+                <span class="font-label-sm uppercase tracking-wider" data-i18n="booking.badge">Hearth Stol Band Qilish</span>
+              </div>
+              <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface tracking-tight max-w-3xl" data-i18n="booking.title">
+                O‘zingiz uchun eng <span class="text-primary italic font-serif">qulay burchakni</span> band qiling
+              </h1>
+              <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl" data-i18n="booking.sub">
+                Do‘stlar bilan iliq suhbat, diqqatni jamlash uchun sokin ish uchrashuvi yoki shinam oqshom qahvasi uchun stolingizni oldindan tayyorlab qo‘yamiz.
+              </p>
+            </div>
+            <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-space-sm">
+              <div class="p-space-md rounded-xl bg-surface shadow-sm flex items-center gap-space-md">
+                <div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0">
+                  <span class="material-symbols-outlined text-[24px]">verified</span>
+                </div>
+                <div>
+                  <p class="font-title-lg text-on-surface">Tezkor tasdiq</p>
+                  <p class="font-body-sm text-on-surface-variant">SMS orqali 60 soniyada javob</p>
+                </div>
+              </div>
+              <div class="p-space-md rounded-xl bg-inverse-surface text-inverse-on-surface shadow-md flex items-center gap-space-md">
+                <div class="w-12 h-12 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container shrink-0">
+                  <span class="material-symbols-outlined text-[24px]">local_cafe</span>
+                </div>
+                <div>
+                  <p class="font-title-lg text-inverse-on-surface">Xushbo‘y atmosfera</p>
+                  <p class="font-body-sm text-surface-variant">Yangi pishgan kofe &amp; non hidi</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reservation & Atmosphere Split -->
+      <section class="w-full max-w-[1280px] mx-auto px-margin md:px-margin-lg py-space-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Interactive Booking Card -->
+          <div class="lg:col-span-7 bg-surface-container-lowest rounded-xl shadow-md p-space-md md:p-space-xl">
+            <form id="booking-form" novalidate>
+              <div class="space-y-space-lg" id="booking-form-fields">
+                <!-- Step 1: Date Selection -->
+                <div class="space-y-space-sm">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span class="font-title-lg text-on-surface flex items-center gap-space-xs">
+                      <span class="w-6 h-6 rounded-full bg-primary text-on-primary text-label-sm flex items-center justify-center">1</span>
+                      <span>Tashrif sanasi</span>
+                    </span>
+                    <span class="font-label-sm text-primary uppercase" id="selected-date-label">Tanlangan: Bugun</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-space-xs sm:gap-space-sm" id="date-buttons">
+                    <button class="date-btn active flex flex-col items-center justify-center p-space-sm rounded-lg bg-primary text-on-primary transition-all shadow-sm" data-date="Bugun" id="date-btn-today" type="button">
+                      <span class="font-label-md" data-date-title>Bugun</span>
+                      <span class="font-headline-sm" data-day>25</span>
+                      <span class="font-label-sm opacity-90" data-date-sub data-month>Noyabr</span>
+                    </button>
+                    <button class="date-btn flex flex-col items-center justify-center p-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface transition-all" data-date="Ertaga" id="date-btn-tomorrow" type="button">
+                      <span class="font-label-md text-secondary" data-date-title>Ertaga</span>
+                      <span class="font-headline-sm" data-day>26</span>
+                      <span class="font-label-sm text-on-surface-variant" data-date-sub data-month>Noyabr</span>
+                    </button>
+                    <button class="date-btn flex flex-col items-center justify-center p-space-sm rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface transition-all" data-date="Boshqa kun" id="date-btn-custom" type="button">
+                      <span class="material-symbols-outlined text-[22px]">calendar_month</span>
+                      <span class="font-title-md mt-1" data-date-title>Tanlash</span>
+                      <span class="font-label-sm text-on-surface-variant" data-date-sub>Kalendar</span>
+                    </button>
+                  </div>
+                  <div class="hidden pt-2" id="custom-date-wrap">
+                    <label class="block font-label-sm text-secondary uppercase mb-1" for="custom-date-input">Aniq sanani tanlang</label>
+                    <input class="w-full px-space-md py-space-sm rounded-lg bg-surface-container font-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" id="custom-date-input" type="date"/>
+                  </div>
+                </div>
+
+                <!-- Step 2: Time Slots -->
+                <div class="space-y-space-sm">
+                  <div class="flex items-center justify-between">
+                    <span class="font-title-lg text-on-surface flex items-center gap-space-xs">
+                      <span class="w-6 h-6 rounded-full bg-primary text-on-primary text-label-sm flex items-center justify-center">2</span>
+                      <span>Qulay vaqt oralig‘i</span>
+                    </span>
+                    <span class="font-body-sm text-on-surface-variant flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-tertiary"></span> Ochiq slotlar</span>
+                  </div>
+                  <div class="space-y-space-xs">
+                    <p class="font-label-sm uppercase tracking-wider text-secondary">Ertalabki nonushta va qahva</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-space-xs">
+                      <button class="time-btn py-space-sm px-space-md rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-center transition-all" type="button">09:00</button>
+                      <button class="time-btn py-space-sm px-space-md rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-center transition-all" type="button">10:30</button>
+                      <button class="time-btn active py-space-sm px-space-md rounded-lg bg-primary text-on-primary font-title-md text-center shadow-sm transition-all" type="button">11:30</button>
+                    </div>
+                  </div>
+                  <div class="space-y-space-xs pt-space-xs">
+                    <p class="font-label-sm uppercase tracking-wider text-secondary">Tushlik va kechki ovqat</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-space-xs">
+                      <button class="time-btn py-space-sm px-space-md rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-center transition-all" type="button">14:00</button>
+                      <button class="time-btn py-space-sm px-space-md rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-center transition-all" type="button">17:00</button>
+                      <button class="time-btn py-space-sm px-space-md rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-center transition-all" type="button">19:30</button>
+                      <button class="time-btn py-space-sm px-space-md rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-center transition-all" type="button">21:00</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Step 3: Guest Count -->
+                <div class="space-y-space-sm">
+                  <span class="font-title-lg text-on-surface flex items-center gap-space-xs">
+                    <span class="w-6 h-6 rounded-full bg-primary text-on-primary text-label-sm flex items-center justify-center">3</span>
+                    <span>Mehmonlar soni</span>
+                  </span>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-space-xs">
+                    <button class="guest-btn py-space-sm px-space-md rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg flex items-center justify-center gap-space-xs transition-all" data-guests="1 kishi" type="button">
+                      <span class="material-symbols-outlined text-[18px]">person</span><span>1 kishi</span>
+                    </button>
+                    <button class="guest-btn active py-space-sm px-space-md rounded-lg bg-primary text-on-primary font-label-lg flex items-center justify-center gap-space-xs shadow-sm transition-all" data-guests="2 kishi" type="button">
+                      <span class="material-symbols-outlined text-[18px]">group</span><span>2 kishi</span>
+                    </button>
+                    <button class="guest-btn py-space-sm px-space-md rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg flex items-center justify-center gap-space-xs transition-all" data-guests="3-4 kishi" type="button">
+                      <span class="material-symbols-outlined text-[18px]">groups</span><span>3-4 kishi</span>
+                    </button>
+                    <button class="guest-btn py-space-sm px-space-md rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-lg flex items-center justify-center gap-space-xs transition-all" data-guests="5+ kishi" type="button">
+                      <span class="material-symbols-outlined text-[18px]">celebration</span><span>5+ kishi</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Step 4: Seating Zone -->
+                <div class="space-y-space-sm">
+                  <span class="font-title-lg text-on-surface flex items-center gap-space-xs">
+                    <span class="w-6 h-6 rounded-full bg-primary text-on-primary text-label-sm flex items-center justify-center">4</span>
+                    <span>Afzal ko‘rilgan zona / hudud</span>
+                  </span>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+                    <label class="zone-card cursor-pointer p-space-md rounded-xl bg-surface-container shadow-sm ring-2 ring-primary/40 hover:bg-surface-container transition-all flex items-start gap-space-sm">
+                      <input checked class="mt-1 accent-primary" name="seating_zone" type="radio" value="window"/>
+                      <div class="space-y-0.5">
+                        <p class="font-title-md text-on-surface flex items-center gap-1" data-zone-name>Deraza yonidagi stol <span class="material-symbols-outlined text-primary text-[18px]">wb_sunny</span></p>
+                        <p class="font-body-sm text-on-surface-variant">Ko‘chaga qaragan tabiiy yorug‘lik, suratlar uchun ajoyib</p>
+                      </div>
+                    </label>
+                    <label class="zone-card cursor-pointer p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex items-start gap-space-sm">
+                      <input class="mt-1 accent-primary" name="seating_zone" type="radio" value="coworking"/>
+                      <div class="space-y-0.5">
+                        <p class="font-title-md text-on-surface flex items-center gap-1" data-zone-name>Sokin Coworking zonasi <span class="material-symbols-outlined text-primary text-[18px]">laptop_mac</span></p>
+                        <p class="font-body-sm text-on-surface-variant">Rozetkalar, qulay stullar, yuqori tezlikdagi sokinlik</p>
+                      </div>
+                    </label>
+                    <label class="zone-card cursor-pointer p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex items-start gap-space-sm">
+                      <input class="mt-1 accent-primary" name="seating_zone" type="radio" value="terrace"/>
+                      <div class="space-y-0.5">
+                        <p class="font-title-md text-on-surface flex items-center gap-1" data-zone-name>Yashil terassa <span class="material-symbols-outlined text-primary text-[18px]">yard</span></p>
+                        <p class="font-body-sm text-on-surface-variant">Toza havo, bambuk va zaytun daraxtlari soyasi</p>
+                      </div>
+                    </label>
+                    <label class="zone-card cursor-pointer p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex items-start gap-space-sm">
+                      <input class="mt-1 accent-primary" name="seating_zone" type="radio" value="main"/>
+                      <div class="space-y-0.5">
+                        <p class="font-title-md text-on-surface flex items-center gap-1" data-zone-name>Asosiy zal <span class="material-symbols-outlined text-primary text-[18px]">coffee</span></p>
+                        <p class="font-body-sm text-on-surface-variant">Barista maydoni va qahva qovurish marosimlari markazi</p>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Step 5: Contact Details -->
+                <div class="space-y-space-sm">
+                  <span class="font-title-lg text-on-surface flex items-center gap-space-xs">
+                    <span class="w-6 h-6 rounded-full bg-primary text-on-primary text-label-sm flex items-center justify-center">5</span>
+                    <span>Aloqa ma’lumotlari va maxsus istaklar</span>
+                  </span>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+                    <div>
+                      <label class="block font-label-sm text-secondary uppercase mb-1" for="booking-name">Ism va Familiya</label>
+                      <div class="relative">
+                        <span class="material-symbols-outlined absolute left-space-sm top-3 text-secondary text-[20px]">badge</span>
+                        <input class="w-full pl-10 pr-space-md py-space-sm rounded-lg bg-surface font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary shadow-sm border border-outline-variant/40" id="booking-name" placeholder="Aziz Rahimov" required type="text"/>
+                      </div>
+                    </div>
+                    <div>
+                      <label class="block font-label-sm text-secondary uppercase mb-1" for="booking-phone">Telefon raqamingiz</label>
+                      <div class="relative">
+                        <span class="material-symbols-outlined absolute left-space-sm top-3 text-secondary text-[20px]">phone_iphone</span>
+                        <input class="w-full pl-10 pr-space-md py-space-sm rounded-lg bg-surface font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary shadow-sm border border-outline-variant/40" id="booking-phone" required type="tel" value="+998 "/>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="pt-space-xs">
+                    <label class="block font-label-sm text-secondary uppercase mb-1" for="booking-notes">Maxsus istaklar (ixtiyoriy)</label>
+                    <input class="w-full px-space-md py-space-sm rounded-lg bg-surface font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary shadow-sm border border-outline-variant/40" id="booking-notes" placeholder="Masalan: Tug‘ilgan kun, bolalar stulchasi, deraza burchagi..." type="text"/>
+                  </div>
+                  <div class="flex items-center gap-space-sm pt-space-xs">
+                    <input checked class="w-4 h-4 rounded accent-primary text-primary" id="sms-notify" type="checkbox"/>
+                    <label class="font-body-sm text-on-surface-variant cursor-pointer" for="sms-notify">Band qilingan stol tafsilotlarini bepul SMS xabarnoma orqali qabul qilishga roziman.</label>
+                  </div>
+                </div>
+
+                <p class="hidden p-3 rounded-lg bg-error-container text-on-error-container font-body-sm font-medium" id="booking-error-message"></p>
+
+                <button class="w-full py-space-md px-space-lg rounded-xl bg-primary text-on-primary font-title-lg flex items-center justify-center gap-space-sm hover:bg-primary-container shadow-md transition-all" id="confirm-booking-btn" type="submit">
+                  <span class="material-symbols-outlined text-[22px]">event_available</span>
+                  <span data-i18n="booking.submit">Bronni tasdiqlash</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Confirmation State -->
+            <div class="hidden p-space-lg rounded-xl bg-secondary-container text-on-secondary-container text-center" id="booking-success-message"></div>
+          </div>
+
+          <!-- Right Visual & Ambiance Showcase -->
+          <div class="lg:col-span-5 space-y-space-md">
+            <div class="rounded-xl overflow-hidden bg-surface-container-low shadow-sm p-space-md space-y-space-md">
+              <div class="relative h-64 w-full rounded-lg overflow-hidden">
+                <img alt="Taras Shevchenko 28-uydagi Hearth Roast &amp; Cafe ichki muhiti va eman yog'ochli stollar" class="w-full h-full object-cover" loading="lazy" src="assets/images/booking-ambiance.jpg"/>
+                <div class="absolute bottom-3 left-3 bg-surface/90 backdrop-blur-md px-space-sm py-1 rounded-full flex items-center gap-1">
+                  <span class="material-symbols-outlined text-primary text-[16px]">location_on</span>
+                  <span class="font-label-sm text-on-surface font-semibold">Taras Shevchenko, 28</span>
+                </div>
+              </div>
+              <div class="space-y-space-xs">
+                <h3 class="font-headline-sm text-on-surface">Shinamlik va Ilhom Makoni</h3>
+                <p class="font-body-md text-on-surface-variant leading-relaxed">
+                  Biz har bir mehmon o‘zini xotirjam va ilhomlangan his qilishini istaymiz. Nordon xamirdan pishirilgan yangi kruassanlar, tosh pech nonlari va dunyoning eng sara fermalaridan keltirilgan qahva donlari sizni kutmoqda.
+                </p>
+              </div>
+              <div class="grid grid-cols-3 gap-space-xs pt-space-xs text-center">
+                <div class="p-space-xs rounded-lg bg-surface">
+                  <span class="material-symbols-outlined text-primary text-[20px]">wifi</span>
+                  <p class="font-label-sm text-on-surface mt-1">300 Mbit/s</p>
+                  <p class="font-body-sm text-[11px] text-on-surface-variant">Optik internet</p>
+                </div>
+                <div class="p-space-xs rounded-lg bg-surface">
+                  <span class="material-symbols-outlined text-primary text-[20px]">pets</span>
+                  <p class="font-label-sm text-on-surface mt-1">Pet-Friendly</p>
+                  <p class="font-body-sm text-[11px] text-on-surface-variant">Jonivorlar bilan</p>
+                </div>
+                <div class="p-space-xs rounded-lg bg-surface">
+                  <span class="material-symbols-outlined text-primary text-[20px]">local_parking</span>
+                  <p class="font-label-sm text-on-surface mt-1">Avtoturargoh</p>
+                  <p class="font-body-sm text-[11px] text-on-surface-variant">Bepul joylar</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-space-md rounded-xl bg-inverse-surface text-inverse-on-surface shadow-md space-y-space-sm">
+              <div class="flex items-center gap-space-sm">
+                <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary"><span class="material-symbols-outlined text-[20px]">support_agent</span></div>
+                <div>
+                  <p class="font-title-md text-inverse-on-surface">Katta guruh yoki tadbirlar?</p>
+                  <p class="font-body-sm text-surface-variant">6 kishidan ortiq mehmonlar uchun</p>
+                </div>
+              </div>
+              <p class="font-body-sm text-surface-variant leading-relaxed">Oilaviy tantanalar, master-klasslar yoki maxsus kechki uchrashuvlar uchun alohida zona tayyorlab beramiz. Administrator bilan to‘g‘ridan-to‘g‘ri bog‘laning:</p>
+              <a class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface text-on-surface font-title-md hover:bg-surface-container-high transition-colors" href="tel:+998712008899">
+                <span class="material-symbols-outlined text-primary text-[18px]">phone_forwarded</span>
+                <span>+998 71 200-88-99</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Location & Map -->
+      <section class="w-full bg-surface-container-low py-space-xl">
+        <div class="max-w-[1280px] mx-auto px-margin md:px-margin-lg space-y-space-lg">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm">
+            <div class="space-y-space-xs">
+              <span class="font-label-sm uppercase tracking-wider text-secondary">Manzil va Ma’lumotlar</span>
+              <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Bizni oson toping</h2>
+            </div>
+            <p class="font-body-md text-on-surface-variant max-w-md">Mirobod tumanining eng sokin va yashil qismida, Grand Mir mehmonxonasidan 2 daqiqalik piyoda masofada joylashganmiz.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+            <div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between space-y-space-md">
+              <div class="space-y-space-xs">
+                <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[22px]">pin_drop</span></div>
+                <h3 class="font-title-lg text-on-surface">Manzilimiz</h3>
+                <p class="font-body-md text-on-surface-variant">Toshkent sh., Mirobod tumani, Taras Shevchenko ko‘chasi, 28-uy</p>
+              </div>
+              <div class="pt-space-xs text-secondary font-label-md flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">navigation</span><span>Mo‘ljal: Grand Mir mehmonxonasi yaqinida</span></div>
+            </div>
+
+            <div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between space-y-space-md">
+              <div class="space-y-space-xs">
+                <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[22px]">call</span></div>
+                <h3 class="font-title-lg text-on-surface">Telefon raqamlar</h3>
+                <div class="space-y-1">
+                  <a class="block font-title-md text-on-surface hover:text-primary transition-colors" href="tel:+998712008899">+998 71 200-88-99</a>
+                  <a class="block font-body-md text-on-surface-variant hover:text-primary transition-colors" href="tel:+998901234567">+998 90 123-45-67</a>
+                </div>
+              </div>
+              <p class="font-label-sm text-secondary">Qo‘ng‘iroqlar 08:00 dan 23:00 gacha qabul qilinadi</p>
+            </div>
+
+            <div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between space-y-space-md">
+              <div class="space-y-space-xs">
+                <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[22px]">schedule</span></div>
+                <h3 class="font-title-lg text-on-surface">Ish tartibi</h3>
+                <p class="font-headline-sm text-primary">08:00 — 23:00</p>
+                <p class="font-body-sm text-on-surface-variant">Dushanba — Yakshanba (Dam olish kunlarisiz)</p>
+              </div>
+              <div class="flex items-center gap-1 text-tertiary font-label-md"><span class="w-2 h-2 rounded-full bg-tertiary"></span><span>Oshxona 22:00 gacha ochiq</span></div>
+            </div>
+
+            <div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between space-y-space-md">
+              <div class="space-y-space-xs">
+                <div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[22px]">alternate_email</span></div>
+                <h3 class="font-title-lg text-on-surface">Ijtimoiy tarmoqlar</h3>
+                <p class="font-body-md text-on-surface-variant">Yangi menyu yangiliklari, don qovurish jadvallari va muhit fotosuratlari</p>
+              </div>
+              <div class="space-y-space-xs pt-space-xs">
+                <a class="flex items-center justify-between p-space-xs rounded-lg bg-surface hover:bg-surface-container-high transition-colors font-title-md text-on-surface" href="https://t.me/hearth_tashkent" rel="noopener noreferrer" target="_blank">
+                  <span class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[18px]">send</span>Telegram</span>
+                  <span class="text-secondary font-label-sm">@hearth_tashkent</span>
+                </a>
+                <a class="flex items-center justify-between p-space-xs rounded-lg bg-surface hover:bg-surface-container-high transition-colors font-title-md text-on-surface" href="https://instagram.com/hearth.tashkent" rel="noopener noreferrer" target="_blank">
+                  <span class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[18px]">photo_camera</span>Instagram</span>
+                  <span class="text-secondary font-label-sm">@hearth.tashkent</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive OpenStreetMap + Fallback -->
+          <div class="relative w-full h-80 rounded-xl overflow-hidden shadow-md bg-surface-container-highest" style="background-image: url('assets/images/tashkent-map.png'); background-size: cover; background-position: center;">
+            <iframe class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=69.2720%2C41.2945%2C69.2875%2C41.3045&amp;layer=mapnik&amp;marker=41.2995%2C69.2797" title="Hearth Roast &amp; Cafe xaritasi — Taras Shevchenko 28, Toshkent"></iframe>
+            <div class="absolute top-4 left-4 p-space-md rounded-xl bg-surface/95 backdrop-blur-md shadow-sm max-w-xs space-y-2 pointer-events-auto">
+              <p class="font-title-md text-on-surface flex items-center gap-1"><span class="material-symbols-outlined text-primary">local_cafe</span> Hearth Roast &amp; Cafe</p>
+              <p class="font-body-sm text-on-surface-variant">Taras Shevchenko ko‘chasi 28. Bepul avtoturargoh mavjud.</p>
+              <a class="inline-flex items-center gap-1 text-primary font-label-md hover:underline" href="https://maps.google.com/?q=Taras+Shevchenko+28,+Tashkent,+Uzbekistan" rel="noopener noreferrer" target="_blank">
+                <span>Google Maps’da ochish</span>
+                <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Accordion -->
+      <section class="w-full max-w-[1280px] mx-auto px-margin md:px-margin-lg py-space-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <div class="lg:col-span-4 space-y-space-sm">
+            <div class="inline-flex items-center gap-space-xs px-space-md py-1 rounded-full bg-secondary-container text-on-secondary-container">
+              <span class="material-symbols-outlined text-[16px]">quiz</span>
+              <span class="font-label-sm uppercase tracking-wider" data-i18n="booking.faqTag">Savol-Javoblar</span>
+            </div>
+            <h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface" data-i18n="booking.faqTitle">Ko‘p so‘raladigan savollar</h2>
+            <p class="font-body-md text-on-surface-variant leading-relaxed">Tashrifingiz mukammal o‘tishi uchun eng muhim savollarga oldindan javob beramiz.</p>
+          </div>
+
+          <div class="lg:col-span-8 space-y-space-sm" id="faq-container">
+            <div class="faq-item rounded-xl bg-surface-container overflow-hidden transition-all">
+              <button aria-expanded="true" class="faq-toggle w-full p-space-md text-left flex items-center justify-between gap-space-sm hover:bg-surface-container-high transition-colors" type="button">
+                <span class="font-title-lg text-on-surface flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[20px]">local_parking</span>Avtoturargoh (parkovka) bormi?</span>
+                <span class="material-symbols-outlined text-secondary transition-transform duration-200 faq-icon" style="transform: rotate(180deg);">expand_more</span>
+              </button>
+              <div class="faq-answer px-space-md pb-space-md font-body-md text-on-surface-variant leading-relaxed">
+                Ha, bino oldida qahvaxonamiz mehmonlari uchun 15 tagacha avtomobil sig‘imli bepul qulay avtoturargoh mavjud. Shuningdek, velosiped va skuterlar uchun maxsus himoyalangan turargoh bor.
+              </div>
+            </div>
+
+            <div class="faq-item rounded-xl bg-surface-container overflow-hidden transition-all">
+              <button aria-expanded="false" class="faq-toggle w-full p-space-md text-left flex items-center justify-between gap-space-sm hover:bg-surface-container-high transition-colors" type="button">
+                <span class="font-title-lg text-on-surface flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[20px]">wifi</span>Wi-Fi tezligi qanday va coworking uchun qulaymi?</span>
+                <span class="material-symbols-outlined text-secondary transition-transform duration-200 faq-icon">expand_more</span>
+              </button>
+              <div class="faq-answer hidden px-space-md pb-space-md font-body-md text-on-surface-variant leading-relaxed">
+                Bizda 300 Mbit/s gacha bo‘lgan tezyurar optik internet ishlaydi. Alohida sokin Coworking zonasida har bir stol tagida 220V va Type-C rozetkalar hamda ergonomik stullar o‘rnatilgan.
+              </div>
+            </div>
+
+            <div class="faq-item rounded-xl bg-surface-container overflow-hidden transition-all">
+              <button aria-expanded="false" class="faq-toggle w-full p-space-md text-left flex items-center justify-between gap-space-sm hover:bg-surface-container-high transition-colors" type="button">
+                <span class="font-title-lg text-on-surface flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[20px]">pets</span>Hayvonlar bilan kirish mumkinmi (Pet-friendly)?</span>
+                <span class="material-symbols-outlined text-secondary transition-transform duration-200 faq-icon">expand_more</span>
+              </button>
+              <div class="faq-answer hidden px-space-md pb-space-md font-body-md text-on-surface-variant leading-relaxed">
+                Albatta! Biz to‘liq pet-friendly qahvaxonamiz. Yashil terassamizda ham, asosiy zalda ham uy hayvonlaringiz bilan bemalol o‘tirishingiz mumkin.
+              </div>
+            </div>
+
+            <div class="faq-item rounded-xl bg-surface-container overflow-hidden transition-all">
+              <button aria-expanded="false" class="faq-toggle w-full p-space-md text-left flex items-center justify-between gap-space-sm hover:bg-surface-container-high transition-colors" type="button">
+                <span class="font-title-lg text-on-surface flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[20px]">celebration</span>Tadbirlar yoki korporativ uchrashuvlar uchun zalni ijaraga olish mumkinmi?</span>
+                <span class="material-symbols-outlined text-secondary transition-transform duration-200 faq-icon">expand_more</span>
+              </button>
+              <div class="faq-answer hidden px-space-md pb-space-md font-body-md text-on-surface-variant leading-relaxed">
+                Ha, yopiq master-klasslar, taqdimotlar, kitob klublari yoki korporativ kofe-breyklar uchun ikkinchi qavat yoki alohida terassa qismini ajratib berishimiz mumkin. Kamida 2 kun oldin administratorimiz bilan bog‘laning.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="w-full bg-surface-container text-on-surface">
+    <div class="w-full max-w-[1280px] mx-auto px-margin md:px-margin-lg pt-space-xl pb-space-lg">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg pb-space-xl">
+        <div class="space-y-space-md">
+          <div class="flex items-center gap-space-sm">
+            <img alt="Hearth Roast &amp; Cafe Logo" class="h-8 w-8 object-contain" src="assets/logo.svg"/>
+            <span class="font-headline-sm text-headline-sm text-on-surface">Hearth</span>
+          </div>
+          <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed" data-i18n="footer.desc">
+            Toshkent markazidagi mualliflik qahvaxonasi va hunarmandchilik novvoyxonasi. Tosh pechda pishirilgan yangi nordon non va saralangan qahva donlari.
+          </p>
+          <div class="flex items-center gap-space-sm pt-space-xs">
+            <a aria-label="Instagram" class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:bg-primary hover:text-on-primary transition-colors" href="https://instagram.com/hearth.tashkent" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[18px]">photo_camera</span></a>
+            <a aria-label="Telegram" class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:bg-primary hover:text-on-primary transition-colors" href="https://t.me/hearth_tashkent" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[18px]">send</span></a>
+          </div>
+        </div>
+        <div class="space-y-space-sm">
+          <h3 class="font-title-lg text-title-lg text-on-surface" data-i18n="footer.hoursTitle">Ish tartibi</h3>
+          <div class="p-space-md rounded-xl bg-surface-container-low space-y-space-xs">
+            <p class="font-label-md uppercase tracking-wider text-secondary" data-i18n="footer.everyDay">Har kuni</p>
+            <p class="font-headline-sm text-headline-sm text-primary">08:00 — 23:00</p>
+            <p class="font-body-sm text-on-surface-variant" data-i18n="footer.breakfast">All-Day Nonushta: 08:00 — 22:00</p>
+            <p class="font-body-sm text-on-surface-variant" data-i18n="footer.roastNote">Oshxona 22:00 gacha • Qovurilgan don savdosi doimiy ochiq</p>
+          </div>
+        </div>
+        <div class="space-y-space-sm">
+          <h3 class="font-title-lg text-title-lg text-on-surface" data-i18n="footer.contactTitle">Manzil va aloqa</h3>
+          <div class="space-y-space-sm font-body-md text-on-surface-variant">
+            <div class="flex items-start gap-space-sm"><span class="material-symbols-outlined text-primary text-[20px] mt-0.5">location_on</span><span data-i18n="footer.address">Toshkent shahri, Mirobod tumani, Taras Shevchenko ko‘chasi, 28-uy (Grand Mir mehmonxonasi yaqinida)</span></div>
+            <div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-primary text-[20px]">call</span><a class="text-on-surface hover:text-primary transition-colors" href="tel:+998712008899">+998 71 200-88-99</a></div>
+            <div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-primary text-[20px]">mail</span><a class="text-on-surface hover:text-primary transition-colors" href="mailto:salom@hearth.uz">salom@hearth.uz</a></div>
+          </div>
+        </div>
+        <div class="space-y-space-sm">
+          <h3 class="font-title-lg text-title-lg text-on-surface" data-i18n="footer.newsTitle">Yangiliklar byulleteni</h3>
+          <p class="font-body-sm text-on-surface-variant" data-i18n="footer.newsDesc">Mavsumiy yangi don hosili va yangi pishiriqlar haqida xabardor bo‘ling.</p>
+          <form class="space-y-space-xs" data-newsletter-form novalidate>
+            <input aria-label="Elektron pochta" class="w-full px-space-md py-space-sm rounded-lg bg-surface-container-lowest font-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary shadow-[0_1px_4px_rgba(28,25,23,0.04)]" data-i18n-placeholder="footer.newsPlaceholder" placeholder="Elektron pochtangiz..." type="email"/>
+            <button class="w-full py-space-sm px-space-md rounded-lg bg-primary text-on-primary font-label-md hover:bg-primary-container transition-colors shadow-sm" data-i18n="footer.newsBtn" type="submit">Obuna bo‘lish</button>
+            <p class="hidden font-body-sm text-body-sm pt-1" data-newsletter-msg></p>
+          </form>
+        </div>
+      </div>
+      <div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md border-t border-outline-variant/40">
+        <p class="font-body-sm text-on-surface-variant text-center md:text-left" data-i18n="footer.copy">© 2026 Hearth Roast &amp; Cafe. Barcha huquqlar himoyalangan. Toshkent, O‘zbekiston.</p>
+        <div class="flex flex-wrap items-center justify-center gap-space-lg font-label-md text-on-surface-variant">
+          <button class="hover:text-on-surface transition-colors cursor-pointer" data-i18n="footer.privacy" data-legal-modal="privacy" type="button">Maxfiylik siyosati</button>
+          <button class="hover:text-on-surface transition-colors cursor-pointer" data-i18n="footer.offer" data-legal-modal="offer" type="button">Ommaviy oferta</button>
+          <a class="hover:text-on-surface transition-colors" data-i18n="footer.school" href="biz-haqimizda.html#cupping">Barista maktabi</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

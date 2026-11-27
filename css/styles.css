@@ -1,0 +1,69 @@
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    overscroll-behavior-y: none;
+  }
+  main > :first-child {
+    margin-top: 0 !important;
+  }
+  main > :last-child {
+    margin-bottom: 0 !important;
+  }
+}
+
+/* Scoped horizontal scrollbar hiding for filter pills */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Readable golden-yellow text on white and cream surfaces */
+.text-primary {
+  color: #b07c00 !important;
+}
+.hover\:text-primary:hover {
+  color: #8f6300 !important;
+}
+
+/* Warm ambient elevation helpers */
+.shadow-warm-rest {
+  box-shadow: 0 4px 20px -4px rgba(28, 25, 23, 0.06), 0 2px 6px -2px rgba(28, 25, 23, 0.04);
+}
+.shadow-warm-hover {
+  box-shadow: 0 16px 32px -8px rgba(28, 25, 23, 0.11), 0 4px 12px -2px rgba(28, 25, 23, 0.05);
+}
+
+/* Drawer & modal transitions */
+.drawer-panel {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+}
+
+/* Toast animation */
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.toast-enter {
+  animation: toastSlideIn 0.22s ease-out forwards;
+}
+
+/* Ensure anchor jump clears fixed 80px header */
+[id] {
+  scroll-margin-top: 6rem;
+}

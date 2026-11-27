@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Hearth Roast &amp; Cafe Logo">
+  <rect width="64" height="64" rx="16" fill="#F5BE00"/>
+  <circle cx="32" cy="32" r="24" fill="#FFFFFF" fill-opacity="0.18"/>
+  <!-- Crisp white hearth arch -->
+  <path d="M18 46V31C18 23.268 24.268 17 32 17C39.732 17 46 23.268 46 31V46" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- White coffee bean / flame -->
+  <path d="M32 21C27 26.5 25.5 31.8 26.8 36.8C27.8 40.5 30.2 42.5 32 43.5C33.8 42.5 36.2 40.5 37.2 36.8C38.5 31.8 37 26.5 32 21Z" fill="#FFFFFF"/>
+  <path d="M32.4 23.5C30.2 28.5 33.8 33.5 31.6 41" stroke="#1C1917" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Hearth base line -->
+  <path d="M14 46H50" stroke="#1C1917" stroke-width="2.8" stroke-linecap="round"/>
+</svg>
